@@ -8,6 +8,7 @@ import TextExploration from "./TextExploration";
 import ImageBrowser2 from "./ImageBrowser2";
 
 const MainInterface = () => {
+  
   return (
     <div className={styles["page"]}>
       {/* <div className={styles["header"]}>
