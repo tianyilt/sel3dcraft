@@ -10,13 +10,13 @@ import {
 export const App = function () {
   return (
     <Provider store={store}>
-      <Router>
+      <MainInterface />
+      {/* <Router>
         <Routes>
-          <Route index element={<Navigate to="/system" />} />
-          <Route path="/system" element={<MainInterface />} />
-          {/* <Route path="/baseline" element={<MainInterface2 />} /> */}
+          <Route index element={<Navigate to="/index" />} />
+          <Route path="/index" element={<MainInterface />} />
         </Routes>
-      </Router>
+      </Router> */}
     </Provider>
   );
 };
