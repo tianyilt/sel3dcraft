@@ -27,6 +27,15 @@ const parameter = {
         ...payload,
       };
     },
+
+    appendPrompt(state: parameterData, payload: Partial<string>) {
+      return {
+        ...state,
+        promptData: state.promptData
+          ? state.promptData + `, ${payload}`
+          : payload,
+      };
+    },
   },
 
   effects: (dispatch: Dispatch) => ({}),

@@ -17,5 +17,10 @@
   .words-examples {
     flex: 1;
     padding: 12px;
+
+    text {
+      transition-duration: 0.5s;
+      cursor: pointer;
+    }
   }
 }
