@@ -6,9 +6,9 @@ import { UserOutlined } from "@ant-design/icons";
 import LocalExploration from "./LocalExploration";
 import TextExploration from "./TextExploration";
 import ImageBrowser2 from "./ImageBrowser2";
+import ThreeDExploration from "./ThreeDExploration";
 
 const MainInterface = () => {
-  
   return (
     <div className={styles["page"]}>
       {/* <div className={styles["header"]}>
@@ -39,7 +39,9 @@ const MainInterface = () => {
             <ImageBrowser2 />
             <LocalExploration />
           </div>
-          <div className={styles["center-column-bottom"]}></div>
+          <div className={styles["center-column-bottom"]}>
+            <ThreeDExploration />
+          </div>
         </div>
       </div>
     </div>

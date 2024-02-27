@@ -27,7 +27,7 @@ export interface overviewData {
 type State = {
   imageArr: Array<imageData>;
   textArr: Array<textData>;
-  selectedImage: Array<string>;
+  selectedImageId: Array<string>;
   imageLevel: number[];
   isShowOverlay: boolean;
 };
@@ -35,7 +35,7 @@ type State = {
 const initialState: State = {
   imageArr: [],
   textArr: [],
-  selectedImage: [],
+  selectedImageId: [],
   imageLevel: [],
   isShowOverlay: false,
 };

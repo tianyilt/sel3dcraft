@@ -1,4 +1,6 @@
-import { Dispatch } from "../store";
+import { USER_STATE_DEFAULT } from "../assets/mock/userState-default";
+import { ImageCandidatesData, getUserState, userStateData } from "../services";
+import { Dispatch, RootState } from "../store";
 
 export interface parameterData {
   promptData: string;
@@ -7,38 +9,82 @@ export interface parameterData {
   randomSeedData: number;
 }
 
-const initialState: parameterData = {
-  promptData: "",
-  negativePromptData: "",
-  guidanceScaleData: [0, 50],
-  randomSeedData: 0,
+export interface storeProps {
+  userState: userStateData;
+  parameter: parameterData;
+  isShowOverlay: boolean;
+  selectedImageId?: number | string;
+}
+
+const initialState: storeProps = {
+  userState: USER_STATE_DEFAULT,
+  // userState: {
+  //   interface_params: "",
+  //   current_prompt: "string",
+  //   prompt_candidates: [],
+  //   image_candidates: [],
+  //   ThreeD_candidates: [],
+  // },
+  parameter: {
+    promptData: "",
+    negativePromptData: "",
+    guidanceScaleData: [0, 50],
+    randomSeedData: 0,
+  },
+  isShowOverlay: false,
+  selectedImageId: 1,
 };
 
 const parameter = {
   state: initialState,
 
   reducers: {
-    updateParameterState(
-      state: parameterData,
-      payload: Partial<parameterData>
-    ) {
+    updateState(state: storeProps, payload: Partial<storeProps>) {
       return {
         ...state,
         ...payload,
       };
     },
 
-    appendPrompt(state: parameterData, payload: Partial<string>) {
+    updateParameterState(state: storeProps, payload: Partial<parameterData>) {
       return {
         ...state,
-        promptData: state.promptData
-          ? state.promptData + `, ${payload}`
-          : payload,
+        parameter: { ...state.parameter, ...payload },
+      };
+    },
+
+    // 扩展prompt
+    appendPrompt(state: storeProps, payload: Partial<string>) {
+      return {
+        ...state,
+        parameter: {
+          ...state.parameter,
+          promptData: state.parameter.promptData
+            ? state.parameter.promptData + `, ${payload}`
+            : payload,
+        },
       };
     },
   },
 
-  effects: (dispatch: Dispatch) => ({}),
+  // handle state changes with impure functions.
+  // use async/await for async actions
+  effects: (dispatch: Dispatch) => ({
+    async GetUserState(
+      payload: parameterData,
+      state: RootState
+    ): Promise<void> {
+      dispatch.parameter.updateParameterState({
+        ...payload,
+      });
+
+      const res = await getUserState(payload);
+      dispatch.parameter.updateState({
+        ...payload,
+        userState: res,
+      });
+    },
+  }),
 };
 
 export default parameter;

@@ -7,12 +7,13 @@ import { Dispatch, RootState } from "../../store";
 const { TextArea } = Input;
 
 const ParameterConfigration = () => {
+  const { parameter } = useSelector((state: RootState) => {
+    return state.parameter;
+  });
   const { negativePromptData, promptData, guidanceScaleData, randomSeedData } =
-    useSelector((state: RootState) => {
-      return state.parameter;
-    });
-  const { updateParameterState } = useDispatch<Dispatch>().parameter;
-  const { updateImageBrowserState } = useDispatch<Dispatch>().imageBrowser;
+    parameter;
+  const { GetUserState } = useDispatch<Dispatch>().parameter;
+  // const { updateImageBrowserState } = useDispatch<Dispatch>().imageBrowser;
   const [currentPrompt, setCurrentPrompt] = useState<string>("");
   const [currentNegativePrompt, setCurrentNegativePrompt] =
     useState<string>("");
@@ -20,20 +21,19 @@ const ParameterConfigration = () => {
     [number, number]
   >([0, 0]);
   const [currentRandomSeed, setCurrentRandomSeed] = useState<number>(0);
-  const { GetImageArr } = useDispatch<Dispatch>().imageBrowser;
 
   const generateClick = () => {
     if (currentPrompt === "") {
       error();
     } else {
-      updateImageBrowserState({ isShowOverlay: true, selectedImage: [] });
-      updateParameterState({
-        promptData: currentPrompt,
-        negativePromptData: currentNegativePrompt,
-        guidanceScaleData: currentGuidanceScale,
-        randomSeedData: currentRandomSeed,
-      });
-      GetImageArr({
+      // updateImageBrowserState({ isShowOverlay: true, selectedImageId: [] });
+      // updateParameterState({
+      //   promptData: currentPrompt,
+      //   negativePromptData: currentNegativePrompt,
+      //   guidanceScaleData: currentGuidanceScale,
+      //   randomSeedData: currentRandomSeed,
+      // });
+      GetUserState({
         promptData: currentPrompt,
         negativePromptData: currentNegativePrompt,
         guidanceScaleData: currentGuidanceScale,

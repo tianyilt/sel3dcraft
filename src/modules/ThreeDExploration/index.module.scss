@@ -1,0 +1,30 @@
+.three-panel {
+  width: 100%;
+  height: 95%;
+  background-color: #d9d9d9;
+  border-radius: 20px;
+  padding: 8px;
+  display: flex;
+  column-gap: 16px;
+
+  &-left {
+    max-width: 50%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &-sematic {
+    background-color: #fff;
+    border-radius: 10px;
+    flex: 1;
+  }
+
+  &-reference {
+    background-color: #fff;
+    border-radius: 10px;
+    flex: 1;
+  }
+}

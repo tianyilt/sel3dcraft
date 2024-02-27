@@ -1,113 +1,18 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import WordCloud from "react-d3-cloud";
-import { useDispatch } from "react-redux";
-import { Dispatch } from "../../store";
-
-const keywords = [
-  {
-    text: "cute",
-    value: 0.8,
-  },
-  {
-    text: "tiger",
-    value: 0.9,
-  },
-  {
-    text: "standing",
-    value: 0.6,
-  },
-  {
-    text: "ground",
-    value: 0.5,
-  },
-  {
-    text: "lovely",
-    value: 0.7,
-  },
-  {
-    text: "howl",
-    value: 0.7,
-  },
-  {
-    text: "free model",
-    value: 0.8,
-  },
-  {
-    text: "texture",
-    value: 0.6,
-  },
-  {
-    text: "Blender",
-    value: 0.7,
-  },
-  {
-    text: "fun",
-    value: 0.6,
-  },
-  {
-    text: "low poly",
-    value: 0.7,
-  },
-  {
-    text: "3D scan",
-    value: 0.7,
-  },
-  {
-    text: "PhotoScan",
-    value: 0.7,
-  },
-  {
-    text: "cleaned up",
-    value: 0.6,
-  },
-  {
-    text: "Sumatran",
-    value: 0.8,
-  },
-  {
-    text: "3K Animals Collection",
-    value: 0.8,
-  },
-  {
-    text: "forest",
-    value: 0.6,
-  },
-  {
-    text: "fish",
-    value: 0.5,
-  },
-  {
-    text: "carnivorous",
-    value: 0.7,
-  },
-  {
-    text: "mammal",
-    value: 0.6,
-  },
-  {
-    text: "cat family",
-    value: 0.6,
-  },
-  {
-    text: "3D print",
-    value: 0.7,
-  },
-  {
-    text: "wiki",
-    value: 0.5,
-  },
-  {
-    text: "PhotoScan",
-    value: 0.7,
-  },
-  {
-    text: "cleaned up",
-    value: 0.6,
-  },
-];
+import { useDispatch, useSelector } from "react-redux";
+import { Dispatch, RootState } from "../../store";
 
 const WordCloudPage: React.FC = () => {
   const { appendPrompt } = useDispatch<Dispatch>().parameter;
+  const { userState } = useSelector((state: RootState) => {
+    return state.parameter;
+  });
+  const [keywords, setKeywords] = useState<any[]>([]);
+
+  useEffect(() => {
+    setKeywords(userState?.prompt_candidates ?? []);
+  }, [userState]);
 
   const fontSize = useCallback(
     (word: any) => Math.log2(word.value * 100) * 5,

@@ -3,7 +3,30 @@ import { imageData, textData } from "../models/imageBrowser";
 import { parameterData } from "../models/parameter";
 import { guidanceInfo, imageDetailInfo } from "../models/localExploration";
 
-axios.defaults.baseURL = "http://127.0.0.1:5001";
+export const BASE_URL = "http://8.210.55.185:49267";
+axios.defaults.baseURL = "http://127.0.0.1:4523/m1/4068839-0-default";
+
+export interface ImageCandidatesData {
+  id: number;
+  source: string;
+  prompt: string;
+  x: number;
+  y: number;
+  image: string;
+  external_link: string;
+}
+export interface PromptCandidatesData {
+  text: string;
+  value: number;
+}
+
+export interface userStateData {
+  interface_params: any;
+  current_prompt: string;
+  prompt_candidates: PromptCandidatesData[] | any[]; // 词云
+  image_candidates: ImageCandidatesData[] | any[]; // Image Browser
+  ThreeD_candidates: any[]; // bottom
+}
 
 export interface overviewData {
   image: imageData[];
@@ -169,6 +192,29 @@ export const getSatisfiedImageLevel = async (
           textDataArr: res.data.text,
         };
         resolve(newLevelData);
+      })
+      .catch((err) => {
+        reject(err.data);
+      });
+  });
+};
+
+export const getUserState = async (
+  parameter: parameterData,
+  user_id = "default"
+): Promise<userStateData> => {
+  return new Promise((resolve, reject) => {
+    axios
+      .get(`/user_state/user/${user_id}/state`, {
+        params: {
+          prompt: parameter.promptData,
+          negativePrompt: parameter.negativePromptData,
+          guidanceScale: parameter.guidanceScaleData.join(","),
+          numberOfGeneration: parameter.randomSeedData,
+        },
+      })
+      .then((res) => {
+        resolve(res.data);
       })
       .catch((err) => {
         reject(err.data);

@@ -42,7 +42,7 @@ const ImageBrowser = () => {
   const { updateImageBrowserState } = useDispatch<Dispatch>().imageBrowser;
   const { updateImageSelectionState } = useDispatch<Dispatch>().imageSelection;
   const { GetImageDetailArr } = useDispatch<Dispatch>().localExploration;
-  const { imageArr, textArr, selectedImage, imageLevel, isShowOverlay } =
+  const { imageArr, textArr, selectedImageId, imageLevel, isShowOverlay } =
     useSelector((state: RootState) => {
       return state.imageBrowser;
     });
@@ -148,8 +148,8 @@ const ImageBrowser = () => {
   const updateChart = (e: any) => {
     const selectedArr: Array<string> = [];
     if ($images.current) {
-      const selectedImage = Array.from($images.current?.children);
-      for (let item of selectedImage) {
+      const selectedImageId = Array.from($images.current?.children);
+      for (let item of selectedImageId) {
         const translateX = Number(
           item
             .getAttribute("transform")
@@ -210,19 +210,19 @@ const ImageBrowser = () => {
   }, [imageArr, updateImageSelectionState]);
 
   useEffect(() => {
-    const newSelectedImage = brushedImage.filter((item) =>
+    const newselectedImageId = brushedImage.filter((item) =>
       satisfiedImage.includes(item)
     );
     updateImageBrowserState({
-      selectedImage: newSelectedImage,
+      selectedImageId: newselectedImageId,
     });
   }, [brushedImage, updateImageBrowserState]);
 
   useEffect(() => {
-    if (selectedImage.length > 0) {
-      GetImageDetailArr(selectedImage);
+    if (selectedImageId.length > 0) {
+      GetImageDetailArr(selectedImageId);
     }
-  }, [GetImageDetailArr, selectedImage]);
+  }, [GetImageDetailArr, selectedImageId]);
 
   useEffect(() => {
     //@ts-ignore
@@ -492,7 +492,7 @@ const ImageBrowser = () => {
                           : "hidden",
                       filter:
                         satisfiedImage.includes(node.id) &&
-                        selectedImage.includes(node.id)
+                        selectedImageId.includes(node.id)
                           ? "drop-shadow(0px 0px 2px red)"
                           : imagetypeShow && node.type === "generate"
                           ? "drop-shadow(0px 0px 2px blue)"
@@ -512,7 +512,7 @@ const ImageBrowser = () => {
                         : "none",
                       fill:
                         satisfiedImage.includes(node.id) &&
-                        selectedImage.includes(node.id)
+                        selectedImageId.includes(node.id)
                           ? "red"
                           : imagetypeShow && node.type === "generate"
                           ? "blue"
