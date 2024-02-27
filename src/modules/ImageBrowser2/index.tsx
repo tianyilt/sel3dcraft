@@ -17,9 +17,11 @@ const ImageBrowser = () => {
   const $container = useRef<SVGSVGElement>(null);
   const $images = useRef<SVGSVGElement>(null);
   const { updateState } = useDispatch<Dispatch>().parameter;
-  const { userState, isShowOverlay } = useSelector((state: RootState) => {
-    return state.parameter;
-  });
+  const { userState, isShowOverlay, hoverWord } = useSelector(
+    (state: RootState) => {
+      return state.parameter;
+    }
+  );
   const { image_candidates } = userState;
 
   const [transform, setTransform] = useState<any>(DEFAULT);
@@ -178,6 +180,43 @@ const ImageBrowser = () => {
                     updateState({ selectedImageId: node.id });
                   }}
                 >
+                  <rect
+                    width={100}
+                    height={100}
+                    transform={`translate(-25,-25)`}
+                    style={{
+                      display:
+                        hoverWord && node.prompt.search(hoverWord) !== -1
+                          ? "block"
+                          : "none",
+                      fill: "transparent",
+                      strokeWidth: "3px",
+                      stroke: "orange",
+
+                      // fill:
+                      //   satisfiedImage.includes(node.id) &&
+                      //   selectedImageId.includes(node.id)
+                      //     ? "red"
+                      //     : imagetypeShow && node.type === "generate"
+                      //     ? "blue"
+                      //     : imagetypeShow && node.type === "search"
+                      //     ? "green"
+                      //     : "gray",
+                      // fillOpacity:
+                      //   satisfiedImage.includes(node.id) &&
+                      //   range.level[1] - imageLevel[Number(node.id)] >
+                      //     ((transform.k + 5) *
+                      //       (range.level[1] - range.level[0])) /
+                      //       9 +
+                      //       range.level[0] +
+                      //       10
+                      //     ? 0.08
+                      //     : 0,
+                      // strokeWidth: textRelatedImages.includes(node.id)
+                      //   ? "5px"
+                      //   : "0px",
+                    }}
+                  ></rect>
                   <image
                     // href={"data:image/png;base64," + node.image}
                     href={node.image}
@@ -186,6 +225,8 @@ const ImageBrowser = () => {
                     transform={`translate(-25,-25)`}
                     style={{
                       cursor: "pointer",
+                      stroke: "#f00",
+                      strokeWidth: 1,
                       // visibility:
                       //   satisfiedImage.includes(node.id) &&
                       //   range.level[1] - imageLevel[Number(node.id)] <=
@@ -207,39 +248,6 @@ const ImageBrowser = () => {
                       //     : "unset",
                     }}
                   ></image>
-                  {/* <rect
-                    width={50}
-                    height={50}
-                    transform={`translate(-25,-25)`}
-                    style={{
-                      display: satisfiedImage.includes(node.id)
-                        ? "block"
-                        : "none",
-                      fill:
-                        satisfiedImage.includes(node.id) &&
-                        selectedImageId.includes(node.id)
-                          ? "red"
-                          : imagetypeShow && node.type === "generate"
-                          ? "blue"
-                          : imagetypeShow && node.type === "search"
-                          ? "green"
-                          : "gray",
-                      fillOpacity:
-                        satisfiedImage.includes(node.id) &&
-                        range.level[1] - imageLevel[Number(node.id)] >
-                          ((transform.k + 5) *
-                            (range.level[1] - range.level[0])) /
-                            9 +
-                            range.level[0] +
-                            10
-                          ? 0.08
-                          : 0,
-                      strokeWidth: textRelatedImages.includes(node.id)
-                        ? "5px"
-                        : "0px",
-                      stroke: "orange",
-                    }}
-                  ></rect> */}
                 </g>
               );
             })}

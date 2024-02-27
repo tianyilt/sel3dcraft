@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 
 const WordCloudPage: React.FC = () => {
-  const { appendPrompt } = useDispatch<Dispatch>().parameter;
+  const { appendPrompt, updateState } = useDispatch<Dispatch>().parameter;
   const { userState } = useSelector((state: RootState) => {
     return state.parameter;
   });
@@ -21,18 +21,19 @@ const WordCloudPage: React.FC = () => {
   const rotate = useCallback((word: any) => word.value % 360, []);
   // const fill = useCallback((d, i) => scaleOrdinal(schemeCategory10)(i), []);
   const onWordClick = useCallback((event: any, word: any) => {
-    // console.log(`onWordClick: ${word}`);
-    console.log(`onWordClick: ${word.text}`, word);
     appendPrompt(word.text);
+    // console.log(`onWordClick: ${word.text}`, word);
   }, []);
   const onWordMouseOver = useCallback((event: any, word: any) => {
     // @ts-ignore
     event.target.style.fontSize = word.size * 1.5;
+    updateState({ hoverWord: word.text });
     console.log(`onWordMouseOver: ${word.text}`, word);
   }, []);
   const onWordMouseOut = useCallback((event: any, word: any) => {
     event.target.style.fontSize = Math.log2(word.value * 100) * 5;
-    console.log(`onWordMouseOut: ${word}`);
+    updateState({ hoverWord: undefined });
+    // console.log(`onWordMouseOut: ${word}`);
   }, []);
 
   return (

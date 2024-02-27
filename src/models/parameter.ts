@@ -14,6 +14,7 @@ export interface storeProps {
   parameter: parameterData;
   isShowOverlay: boolean;
   selectedImageId?: number | string;
+  hoverWord?: string;
 }
 
 const initialState: storeProps = {

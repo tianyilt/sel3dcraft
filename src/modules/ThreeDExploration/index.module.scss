@@ -16,15 +16,28 @@
     align-items: center;
   }
 
+  .title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
   &-sematic {
     background-color: #fff;
     border-radius: 10px;
     flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+
+    &-item {
+      flex: 1;
+    }
   }
 
   &-reference {
     background-color: #fff;
     border-radius: 10px;
     flex: 1;
+    padding: 12px;
   }
 }
