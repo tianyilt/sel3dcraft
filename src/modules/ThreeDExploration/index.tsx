@@ -86,6 +86,7 @@ const ThreeDExploration = () => {
             {candidate.image_id.views?.map((view: any) => {
               return (
                 <img
+                  key={view.view_id}
                   src={getImagePath(view.view_id)}
                   style={{ width: 150, height: 150 }}
                 ></img>
