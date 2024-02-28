@@ -17,7 +17,7 @@ const ImageBrowser = () => {
   const $container = useRef<SVGSVGElement>(null);
   const $images = useRef<SVGSVGElement>(null);
   const { updateState } = useDispatch<Dispatch>().parameter;
-  const { userState, isShowOverlay, hoverWord } = useSelector(
+  const { userState, isShowOverlay, hoverWord, selectedImageId } = useSelector(
     (state: RootState) => {
       return state.parameter;
     }
@@ -186,12 +186,16 @@ const ImageBrowser = () => {
                     transform={`translate(-25,-25)`}
                     style={{
                       display:
-                        hoverWord && node.prompt.search(hoverWord) !== -1
+                        (hoverWord && node.prompt.search(hoverWord) !== -1) ||
+                        (selectedImageId && selectedImageId === node.id)
                           ? "block"
                           : "none",
                       fill: "transparent",
                       strokeWidth: "3px",
-                      stroke: "orange",
+                      stroke:
+                        selectedImageId && selectedImageId === node.id
+                          ? "red"
+                          : "orange",
 
                       // fill:
                       //   satisfiedImage.includes(node.id) &&
