@@ -1,0 +1,192 @@
+import { useEffect, useState, useRef, useMemo, useCallback } from "react";
+import styles from "./index.module.scss";
+import * as d3 from "d3";
+import { useDispatch, useSelector } from "react-redux";
+import { Dispatch, RootState } from "../../store";
+import { Checkbox, Rate } from "antd";
+import type { CheckboxChangeEvent } from "antd/es/checkbox";
+import { imageData } from "../../models/imageBrowser";
+import { Spin } from "antd";
+import { getImageDetail } from "../../services";
+import React from "react";
+import { getPerspectiveImages } from "../../utils";
+
+const width = 200;
+const height = width;
+const innerRadius = 30;
+const margin = 15;
+const outerRadius = width / 2 - margin;
+const imgWidth = innerRadius * 0.8;
+const pImgWidth = imgWidth * 0.8;
+const color = d3.schemePaired;
+
+interface SatelliteChartProps {
+  node: any;
+  x: number;
+  y: number;
+  transform: any;
+  onMouseOver: (node: any) => void;
+  onMouseOut: (node: any) => void;
+  onClick: (node: any) => void;
+}
+
+const SatelliteChart = (props: SatelliteChartProps) => {
+  const { node, x, y, transform, onMouseOver, onMouseOut, onClick } = props;
+  const $nodeWrapper = useRef<SVGSVGElement>(null);
+  const perspectiveImages = getPerspectiveImages(node.target_id);
+  const isDisplay = useMemo(() => {
+    return transform.k < 0.8 ? "none" : "block";
+    // return "none";
+  }, [transform]);
+  // console.log(x, y, transform);
+
+  const angleScale = useMemo(
+    () =>
+      d3
+        .scaleLinear()
+        .domain([0, 360])
+        .range([0, 2 * Math.PI]),
+    []
+  );
+
+  const radiusScale = useMemo(() => {
+    return d3.scaleRadial().domain([10, 1]).range([innerRadius, outerRadius]);
+  }, []);
+
+  // const color = useMemo(
+  //   () => d3.scaleOrdinal(radiusScale.ticks(5), d3.schemePaired),
+  //   []
+  // );
+
+  //   useEffect(() => {
+  //     //@ts-ignore
+  //     let svg = d3.select($container.current);
+  //     //@ts-ignore
+  //     svg.call(zoom).transition().duration();
+  //   }, [zoom]);
+
+  return (
+    <g
+      style={{
+        // width: width,
+        // height: width,
+        maxWidth: "100%",
+        font: "10px sans-serif",
+      }}
+      // transform={`translate(${x + width / 2}, ${y + height / 2}) scale(${
+      //   transform.k
+      // })`}
+
+      transform={`translate(${x}, ${y}) scale(${transform.k})`}
+    >
+      {/* center image */}
+      <g
+        className="center-image"
+        onMouseOver={() => onMouseOver(node)}
+        onMouseOut={onMouseOut}
+        onClick={onClick}
+      >
+        <defs>
+          <mask id="circle-mask">
+            <circle r={imgWidth} fill="white" />
+          </mask>
+        </defs>
+        <image
+          href={node.image}
+          x={-imgWidth}
+          y={-imgWidth}
+          width={imgWidth * 2}
+          height={imgWidth * 2}
+          mask="url(#circle-mask)"
+          fill="green"
+        ></image>
+        {/* <circle r={imgWidth} fill="green" opacity={0.2} /> */}
+      </g>
+      {/* circular coordinate */}
+      <g className="circular-coor" textAnchor="middle" display={isDisplay}>
+        {radiusScale
+          .ticks(5)
+          // .slice(0, 5)
+          .reverse()
+          .map((r: any, index: number) => {
+            return (
+              <React.Fragment key={index}>
+                <circle
+                  stroke={color[index]}
+                  strokeWidth={1}
+                  r={radiusScale(r)}
+                  fill="none"
+                ></circle>
+                <text
+                  dy="0.2em"
+                  fill={color[index]}
+                  stroke="white"
+                  strokeWidth={2}
+                  paintOrder="stroke"
+                  transform={`translate(${d3.pointRadial(
+                    angleScale(135),
+                    -radiusScale(r)
+                  )})`}
+                >
+                  {r.toFixed(0)}
+                </text>
+              </React.Fragment>
+            );
+          })}
+      </g>
+      {/* angular coordinate */}
+      <g className="angluar-coor" display={isDisplay}>
+        {[0, 90, 180, 270].map((a: any, index: number) => {
+          return (
+            <React.Fragment key={index}>
+              <path
+                stroke="#D8D8D8"
+                d={`
+                  M${d3.pointRadial(angleScale(a), innerRadius)}
+                  L${d3.pointRadial(angleScale(a), outerRadius)}
+                `}
+              ></path>
+              <text
+                fill="#D8D8D8"
+                transform={`translate(${d3.pointRadial(
+                  angleScale(a),
+                  outerRadius + 5
+                )})`}
+              >{`${a}°`}</text>
+            </React.Fragment>
+          );
+        })}
+      </g>
+      {/* perspective images */}
+      <g className="perspective" display={isDisplay}>
+        {perspectiveImages.map((item: any, index: number) => {
+          return (
+            <g
+              key={index}
+              transform={`translate(${d3.pointRadial(
+                angleScale(item.angle),
+                radiusScale(item.value)
+              )})`}
+            >
+              <defs>
+                <mask id="circle-mask2">
+                  <circle r={pImgWidth} fill="white" />
+                </mask>
+              </defs>
+              <image
+                href={item.image}
+                x={-pImgWidth}
+                y={-pImgWidth}
+                width={pImgWidth * 2}
+                height={pImgWidth * 2}
+                mask="url(#circle-mask2)"
+              ></image>
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
+export default SatelliteChart;

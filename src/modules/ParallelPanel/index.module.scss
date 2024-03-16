@@ -1,0 +1,38 @@
+.parallel-panel {
+  display: flex;
+  height: 100%;
+  gap: 1rem;
+
+  .result-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      .legend-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        .dot {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+        }
+      }
+    }
+
+    .abnormal-legend {
+      display: flex;
+      max-width: 100%;
+      overflow-x: auto;
+      gap: 4px;
+      align-items: center;
+    }
+  }
+}

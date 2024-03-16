@@ -71,9 +71,9 @@ const ParameterConfigration = () => {
 
   return (
     <div className={styles["parameter-configration-panel"]}>
-      <div className={styles["title"]}>Model Input</div>
+      <h2>Model Input</h2>
       <div className={styles["prompt"]}>
-        <div className={styles["prompt-title"]}>Prompt</div>
+        <h4>Prompt</h4>
         <TextArea
           rows={3}
           onChange={promptOnChange}
@@ -90,7 +90,7 @@ const ParameterConfigration = () => {
         />
       </div>
       <div className={styles["guidance-scale"]}>
-        <div className={styles["guidance-scale-title"]}>Guidance Scale</div>
+        <h4>Guidance Scale</h4>
         <Slider
           className={styles["guidance-scale-slider"]}
           range
@@ -107,9 +107,7 @@ const ParameterConfigration = () => {
       </div>
       <div className={styles["random-seed"]}>
         <div className={styles["random-seed-title"]}>
-          <div className={styles["random-seed-title-text"]}>
-            Total Generation
-          </div>
+          <h4>Total Generation</h4>
           <div className={styles["random-seed-title-hint"]}>
             (About: {Math.ceil(currentRandomSeed / 56) * 20 + 10}s)
           </div>

@@ -1,15 +1,148 @@
-import React, { useEffect, useState } from "react";
+import styles from "./index.module.scss";
+import * as d3 from "d3";
+import d3Cloud from "d3-cloud";
+import { getKeyWordData, getKeyWordIndicates } from "../../utils";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Dispatch, RootState } from "../../store";
-import styles from "./index.module.scss";
 import WordCloudPage from "./WordCloudPage";
 
+const width = 500;
+const height = 600;
+const sizeArr = [] as any[];
+const colorArr = [] as any[];
+
+const TILE = {
+  binary: d3.treemapBinary,
+  slice: d3.treemapSlice,
+};
+
 const TextExploration = () => {
+  const $container = useRef<SVGSVGElement>(null);
+  const indicates = getKeyWordIndicates();
+  const wordCloudData = getKeyWordData();
+  // console.log("wordCloudData===", wordCloudData);
+
+  // Specify the color scale.
+  const treeMapColorScale = d3.scaleOrdinal(
+    indicates.children.map((d) => d.name),
+    d3.schemeTableau10
+  );
+
+  const initWordCloud = useCallback((leaf: any) => {
+    let index = 0;
+
+    for (let i of leaf.nodes()) {
+      // const leafi = d3.select(i);
+      const d = sizeArr[index];
+
+      //  嵌套子图
+      d3.select($container.current);
+      const g = d3
+        .select($container.current)
+        .append("svg")
+        .attr("viewBox", [0, 0, width, height])
+        .attr("x", d.x0)
+        .attr("y", d.y0)
+        .attr("font-family", "sans-serif")
+        .attr("text-anchor", "middle");
+
+      const cloud = d3Cloud()
+        .size([d.x1 - d.x0, d.y1 - d.y0])
+        .words(wordCloudData[index])
+        .fontSize((d, i) => 8 + i) // todo fontScale
+        .padding(1)
+        .rotate(0)
+        .font("sans-serif")
+        .on("word", ({ size, x, y, rotate, text }: any) => {
+          g.append("text")
+            .attr("font-size", size)
+            .attr("fill", colorArr[index])
+            .attr("transform", `translate(${x},${y}) rotate(${rotate})`)
+            .text(text)
+            .on("mouseover", function handleMouseOver(d, i) {
+              d3.select(this)
+                .transition(`mouseover-${text}`)
+                .duration(200)
+                .ease(d3.easeLinear)
+                .attr("font-size", size + 2)
+                .attr("font-weight", "bold");
+            })
+            .on("mouseout", function handleMouseOut(d, i) {
+              d3.select(this)
+                .interrupt(`mouseover-${text}`)
+                .attr("font-size", size)
+                .attr("font-weight", "regular");
+            })
+            .on("click", function handleClick(d, i) {
+              var e = d3.select(this);
+              //displaySelection.text(`selection="${e.text()}"`);
+              e.classed("word-selected", !e.classed("word-selected"));
+            });
+        });
+
+      cloud.start();
+      // invalidation.then(() => cloud.stop());
+
+      index++;
+    }
+  }, []);
+
+  useEffect(() => {
+    // Compute the layout.
+    const root = d3
+      .treemap()
+      .tile(TILE.slice)
+      .size([width, height])
+      .round(true)(
+      d3
+        .hierarchy(indicates as any)
+        .sum((d) => d.value)
+        .sort((a: any, b: any) => b.value - a.value)
+    );
+
+    const svg = d3.select($container.current);
+    svg.selectAll("*").remove();
+    svg
+      .attr("viewBox", [0, 0, width, height])
+      .attr("width", width)
+      .attr("height", height)
+      .attr("style", "max-width: 100%; height: auto; font: 10px sans-serif;");
+
+    // Add a cell for each leaf of the hierarchy.
+    const leaf = svg
+      .selectAll("g")
+      .data(root.leaves())
+      .join("g")
+      .attr("id", (d, index) => `leaf${index}`)
+      .attr("transform", (d) => {
+        const _size = { ...d };
+        sizeArr.push(_size);
+        return `translate(${d.x0},${d.y0})`;
+      });
+
+    // Append a color rectangle.
+    leaf
+      .append("rect")
+      .attr("fill", (d: any) => {
+        while (d.depth > 1) d = d.parent;
+        const _color = treeMapColorScale(d.data.name);
+        colorArr.push(_color);
+        return _color;
+      })
+      .attr("fill-opacity", 0.2)
+      .attr("width", (d) => d.x1 - d.x0)
+      .attr("height", (d) => d.y1 - d.y0);
+
+    initWordCloud(leaf);
+  }, []);
+
   return (
     <div className={styles["image-selection-panel"]}>
-      <div className={styles["title"]}>Text Exploration</div>
+      <h2>Text Exploration</h2>
       <div className={styles["words-examples"]}>
-        <WordCloudPage />
+        {/* <WordCloudPage /> */}
+        <svg ref={$container}></svg>
       </div>
     </div>
   );

@@ -1,25 +1,12 @@
 .image-selection-panel {
-  padding: 20px;
-  width: calc(100% - 40px);
-  height: calc(100% - 40px);
   display: flex;
   flex-direction: column;
-
-  .title {
-    font-size: 24px;
-    font-weight: bolder;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
+  gap: 1rem;
 
   .words-examples {
     flex: 1;
-    padding: 12px;
 
     text {
-      transition-duration: 0.5s;
       cursor: pointer;
     }
   }

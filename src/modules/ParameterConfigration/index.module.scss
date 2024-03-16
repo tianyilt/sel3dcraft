@@ -1,26 +1,14 @@
 .parameter-configration-panel {
-  padding: 20px;
-  width: calc(100% - 40px);
-  height: calc(100% - 40px);
   display: flex;
   flex-direction: column;
-  .title {
-    font-size: 24px;
-    font-weight: bolder;
-  }
+  gap: 1rem;
+
   .prompt {
     height: 40%;
     display: flex;
     flex-direction: column;
-    margin-top: 15px;
-    .prompt-title {
-      font-size: 20px;
-      color: rgb(119, 119, 119);
-      font-weight: bolder;
-    }
-    .prompt-textarea {
-      margin-top: 5px;
-    }
+    gap: 0.5rem;
+
     :global {
       .ant-input:focus,
       .ant-input:hover {
@@ -33,14 +21,11 @@
     height: 30%;
     display: flex;
     flex-direction: column;
-    margin-top: 10px;
-    .guidance-scale-title {
-      font-size: 20px;
-      color: rgb(119, 119, 119);
-      font-weight: bolder;
-    }
+    gap: 0.5rem;
+
     .guidance-scale-slider {
-      margin-top: 20px;
+      margin-top: 10px;
+      margin-bottom: 20px;
     }
     .guidance-scale-hint {
       font-size: 12px;
@@ -60,21 +45,18 @@
       }
     }
   }
+
   .random-seed {
     height: 20%;
     display: flex;
     flex-direction: column;
-    margin-top: 10px;
+    gap: 0.5rem;
+
     .random-seed-title {
       display: flex;
       flex-direction: row;
       justify-content: flex-start;
       align-items: center;
-      .random-seed-title-text {
-        font-size: 20px;
-        color: rgb(119, 119, 119);
-        font-weight: bolder;
-      }
       .random-seed-title-hint {
         margin-left: 10px;
         font-size: 12px;
@@ -82,15 +64,12 @@
       }
     }
     .random-seed-generation {
-      margin-top: 10px;
       display: flex;
       justify-content: space-between;
-      .random-seed-input {
-        width: 250px;
-      }
+
       :global {
         .ant-input {
-          width: 220px;
+          width: 60%;
         }
         .ant-input:focus,
         .ant-input:hover {
@@ -100,8 +79,8 @@
       }
 
       .random-seed-button {
-        width: 130px;
-        font-size: 20px;
+        width: 30%;
+        font-size: 18px;
         background-color: rgb(180, 180, 180);
         color: white;
         font-weight: bolder;

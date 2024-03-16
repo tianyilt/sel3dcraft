@@ -13,6 +13,7 @@ export interface storeProps {
   userState: userStateData;
   parameter: parameterData;
   isShowOverlay: boolean;
+  showCoordinate: boolean;
   selectedImageId?: number | string;
   hoverWord?: string;
 }
@@ -34,6 +35,7 @@ const initialState: storeProps = {
   },
   isShowOverlay: false,
   selectedImageId: 1,
+  showCoordinate: true,
 };
 
 const parameter = {

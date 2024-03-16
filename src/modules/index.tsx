@@ -1,12 +1,15 @@
 import React from "react";
-import ImageBrowser from "./ImageBrowser";
 import styles from "./index.module.scss";
 import ParameterConfigration from "./ParameterConfigration";
-import { UserOutlined } from "@ant-design/icons";
 import LocalExploration from "./LocalExploration";
 import TextExploration from "./TextExploration";
+import ImageBrowser from "./ImageBrowser";
 import ImageBrowser2 from "./ImageBrowser2";
-import ThreeDExploration from "./ThreeDExploration";
+import ImageBrowser3 from "./ImageBrowser3";
+import cx from "classnames";
+import { Switch } from "antd";
+import ParallelPanel from "./ParallelPanel";
+import Reasons from "./Reasons";
 
 const MainInterface = () => {
   return (
@@ -24,25 +27,42 @@ const MainInterface = () => {
           </div>
         </div>
       </div> */}
-      <div className={styles["wrapper"]}>
-        <div className={styles["left-column"]}>
-          <div className={styles["left-top"]}>
-            <ParameterConfigration />
-          </div>
-          <div className={styles["left-bottom"]}>
-            <TextExploration />
+      <div className={styles["left-side"]}>
+        <section className={styles["model-input"]}>
+          <ParameterConfigration />
+        </section>
+        <section className={styles["text-exp"]}>
+          <TextExploration />
+        </section>
+      </div>
+
+      <div className={styles["center"]}>
+        <div className={styles["header"]}>
+          <h2>Image Browser</h2>
+          {/* <Switch
+            checkedChildren="coordinate"
+            unCheckedChildren="coordinate"
+            defaultChecked
+          /> */}
+        </div>
+
+        <div className={styles["wrapper"]}>
+          {/* <ImageBrowser2 /> */}
+          <ImageBrowser3 />
+          <div className={styles["bottom-panel"]}>
+            {/* <ThreeDExploration /> */}
+            <ParallelPanel />
           </div>
         </div>
-        <div className={styles["center-column"]}>
-          <div className={styles["center-column-top"]}>
-            {/* <ImageBrowser /> */}
-            <ImageBrowser2 />
-            <LocalExploration />
-          </div>
-          <div className={styles["center-column-bottom"]}>
-            <ThreeDExploration />
-          </div>
-        </div>
+      </div>
+
+      <div className={styles["right-side"]}>
+        <section className={styles["local-exp"]}>
+          <LocalExploration />
+        </section>
+        <section className={styles["local-exp"]}>
+          <Reasons />
+        </section>
       </div>
     </div>
   );
