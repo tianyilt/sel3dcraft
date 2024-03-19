@@ -68,12 +68,12 @@ const LocalExploration = () => {
           </Suspense>
         </Canvas>
       </div>
-      <div className={styles["result-details"]}>
-        <ReactECharts
+      {/* <div className={styles["result-details"]}> */}
+      {/* <ReactECharts
           option={option}
           style={{ height: "100%", width: "100%" }}
-        />
-        {/* {[30, 40, 50, 20, 10, 90, 80, 40].map((item, index) => {
+        /> */}
+      {/* {[30, 40, 50, 20, 10, 90, 80, 40].map((item, index) => {
           return (
             <div className={styles["progress-item"]}>
               <div className={styles["label"]}>{index}</div>
@@ -86,7 +86,7 @@ const LocalExploration = () => {
             </div>
           );
         })} */}
-      </div>
+      {/* </div> */}
     </div>
   );
 };

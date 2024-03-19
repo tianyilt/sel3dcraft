@@ -77,7 +77,7 @@ const ParallelPanel = () => {
           {perspectiveImages.map((item, index) => {
             return (
               <div className={styles["legend-item"]} key={index}>
-                <Image src={item.image} width={80} />
+                <Image src={item.image_abnormal} width={80} />
                 <div
                   className={styles["dot"]}
                   style={{ backgroundColor: colors[index] }}
@@ -87,7 +87,7 @@ const ParallelPanel = () => {
           })}
         </div>
         <div className={styles["abnormal-legend"]}>
-          <h4 style={{ marginRight: 4 }}>Abnormal: </h4>
+          {/* <h4 style={{ marginRight: 4 }}>Abnormal: </h4> */}
           {perspectiveImages.map((item, index) => {
             return <Image src={item.image} width={40} key={index} />;
           })}

@@ -17,7 +17,7 @@ const innerRadius = 30;
 const margin = 15;
 const outerRadius = width / 2 - margin;
 const imgWidth = innerRadius * 0.8;
-const pImgWidth = imgWidth * 0.8;
+const pImgWidth = imgWidth * 0.7;
 const color = d3.schemePaired;
 
 interface SatelliteChartProps {
@@ -33,9 +33,9 @@ interface SatelliteChartProps {
 const SatelliteChart = (props: SatelliteChartProps) => {
   const { node, x, y, transform, onMouseOver, onMouseOut, onClick } = props;
   const $nodeWrapper = useRef<SVGSVGElement>(null);
-  // const { perspectiveImages, maxRadius, minRadius } = getPerspectiveImages(
-  //   node.id
-  // );
+  const { hoverWord, selectedImageId } = useSelector((state: RootState) => {
+    return state.parameter;
+  });
   const { perspectiveImages, maxRadius, minRadius } = useMemo(
     () => getPerspectiveImages(node.id),
     [node]
@@ -75,6 +75,8 @@ const SatelliteChart = (props: SatelliteChartProps) => {
   //     svg.call(zoom).transition().duration();
   //   }, [zoom]);
 
+  // console.log(hoverWord && node.prompt.search(hoverWord) !== -1);
+
   return (
     <g
       style={{
@@ -87,7 +89,9 @@ const SatelliteChart = (props: SatelliteChartProps) => {
       //   transform.k
       // })`}
 
-      transform={`translate(${x}, ${y}) scale(${transform.k})`}
+      transform={`translate(${x}, ${y}) scale(${
+        transform.k * node.ThreeD_suitable_score
+      })`}
     >
       {/* center image */}
       <g
@@ -101,6 +105,22 @@ const SatelliteChart = (props: SatelliteChartProps) => {
             <circle r={imgWidth} fill="white" />
           </mask>
         </defs>
+        {/* <rect
+          width={imgWidth * 2}
+          height={imgWidth * 2}
+          transform={`translate(-${imgWidth},-${imgWidth})`}
+          style={{
+            display:
+              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
+              (selectedImageId && selectedImageId === node.id)
+                ? "block"
+                : "none",
+            fill: "transparent",
+            strokeWidth: "3px",
+            stroke:
+              selectedImageId && selectedImageId === node.id ? "red" : "orange",
+          }}
+        ></rect> */}
         <image
           href={node.image}
           x={-imgWidth}
@@ -108,9 +128,19 @@ const SatelliteChart = (props: SatelliteChartProps) => {
           width={imgWidth * 2}
           height={imgWidth * 2}
           mask="url(#circle-mask)"
-          fill="green"
         ></image>
-        {/* <circle r={imgWidth} fill="green" opacity={0.2} /> */}
+        <circle
+          r={imgWidth}
+          fill={selectedImageId && selectedImageId === node.id ? "red" : "blue"}
+          opacity={0.2}
+          style={{
+            display:
+              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
+              (selectedImageId && selectedImageId === node.id)
+                ? "block"
+                : "none",
+          }}
+        />
       </g>
       {/* circular coordinate */}
       <g className="circular-coor" textAnchor="middle" display={isDisplay}>
@@ -181,7 +211,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
             >
               <defs>
                 <mask id="circle-mask2">
-                  <circle r={pImgWidth} fill="white" />
+                  <circle r={pImgWidth * 0.8} fill="white" />
                 </mask>
               </defs>
               <image

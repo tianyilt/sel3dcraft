@@ -36,15 +36,21 @@ export const getPerspectiveImages = (id: string | number) => {
     const path =
       target3d?.image_id.folder_path.search("TripoSR") !== -1
         ? `${BASE_URL}${
-          target3d.image_id.folder_path.substring(target3d.image_id.folder_path.indexOf("/data", target3d.image_id.folder_path.indexOf("/data") + 1))
-          // target3d?.image_id.folder_path
-        }/${item.view_id}.png`
+            target3d.image_id.folder_path.substring(
+              target3d.image_id.folder_path.indexOf(
+                "/data",
+                target3d.image_id.folder_path.indexOf("/data") + 1
+              )
+            )
+            // target3d?.image_id.folder_path
+          }/${item.view_id}`
         : `${BASE_URL}${
             target3d?.image_id.folder_path.split(".")[1]
-          }/render_512/${item.view_id}.png`;
+          }/render_512/${item.view_id}`;
     return {
-      image: path,
-      angle: item.view_id*45,
+      image: `${path}.png`,
+      image_abnormal: `${path}_abnormal.png`,
+      angle: item.view_id * 45,
       value: item.clip_I,
     };
   });
@@ -76,17 +82,6 @@ export const getKeyWordData = () => {
   }
   return res;
 };
-
-export const dataBJ = [
-  [0.15, 1, 0, 0, 0],
-  [0.38, 0.22, 0, 0, 0],
-  [0.13, 0.96, 0, 0, 0],
-  [0.24, 0.27, 0, 0.1, 0.1],
-  [0.15, 0.9, 0, 0, 0],
-  [0.34, 0.2, 0, 0, 0],
-  [0.15, 0.87, 0, 0, 0],
-  [0.19, 0.32, 0, 0, 0],
-];
 
 export const schema = [
   { name: "clip_similarity", index: 0, text: "clip_similarity" },
@@ -121,9 +116,8 @@ export const getParallelData = (id?: string | number) => {
     ];
   });
 
-  console.log("getParallelData===", res, dataBJ);
+  console.log("getParallelData===", res);
   return res;
-  // return dataBJ;
 };
 
 export const getMesh = (id?: string | number) => {
@@ -147,4 +141,13 @@ export const getMesh = (id?: string | number) => {
     console.log("retrieval", resPath);
     return resPath;
   }
+};
+
+export const getReasons = (id?: string | number) => {
+  if (!id) return;
+
+  const target3d = MOCK_DATA.ThreeD_candidates.find(
+    (item) => item.target_id === id
+  );
+  return Object.values(target3d?.image_id.views[0].reason ?? {});
 };

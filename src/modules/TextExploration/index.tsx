@@ -18,10 +18,21 @@ const TILE = {
 };
 
 const TextExploration = () => {
+  const { appendPrompt, updateState } = useDispatch<Dispatch>().parameter;
+
   const $container = useRef<SVGSVGElement>(null);
   const indicates = getKeyWordIndicates();
   const wordCloudData = getKeyWordData();
   // console.log("wordCloudData===", wordCloudData);
+
+  const onWordMouseOver = useCallback((word: any) => {
+    updateState({ hoverWord: word });
+    console.log(`onWordMouseOver: ${word}`);
+  }, []);
+
+  const onWordMouseOut = useCallback(() => {
+    updateState({ hoverWord: undefined });
+  }, []);
 
   // Specify the color scale.
   const treeMapColorScale = d3.scaleOrdinal(
@@ -61,6 +72,7 @@ const TextExploration = () => {
             .attr("transform", `translate(${x},${y}) rotate(${rotate})`)
             .text(text)
             .on("mouseover", function handleMouseOver(d, i) {
+              onWordMouseOver(text);
               d3.select(this)
                 .transition(`mouseover-${text}`)
                 .duration(200)
@@ -69,6 +81,7 @@ const TextExploration = () => {
                 .attr("font-weight", "bold");
             })
             .on("mouseout", function handleMouseOut(d, i) {
+              onWordMouseOut();
               d3.select(this)
                 .interrupt(`mouseover-${text}`)
                 .attr("font-size", size)

@@ -31,6 +31,7 @@ const ImageBrowser = () => {
     return state.parameter;
   });
   // const { image_candidates } = userState;
+  // console.log(hoverWord);
 
   const [transform, setTransform] = useState<any>(DEFAULT);
   const [width, setWidth] = useState<number>(DefaultWidth);
@@ -163,7 +164,7 @@ const ImageBrowser = () => {
             <div className={styles["details-item-prompt"]}>
               <div className={styles["details-item-prompt-title"]}>Score</div>
               <div className={styles["details-item-prompt-data"]}>
-                <Rate disabled value={currentImage.score} />
+                {currentImage.ThreeD_suitable_score}
               </div>
             </div>
           </div>
