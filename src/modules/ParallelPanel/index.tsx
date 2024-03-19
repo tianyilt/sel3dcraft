@@ -14,32 +14,29 @@ const ParallelPanel = () => {
   });
 
   const { perspectiveImages } = getPerspectiveImages(selectedImageId ?? 0);
-  const data = getParallelData(selectedImageId ?? 0);
+  const data = getParallelData(selectedImageId);
 
   const option = useMemo(() => {
     return {
-      parallelAxis: [
-        {
-          dim: 0,
-          name: schema[0].text,
-        },
-        { dim: 1, name: schema[1].text },
-        { dim: 2, name: schema[2].text },
-        { dim: 3, name: schema[3].text },
-        { dim: 4, name: schema[4].text },
-        { dim: 5, name: schema[5].text },
-        { dim: 6, name: schema[6].text },
-        {
-          dim: 7,
-          name: schema[7].text,
-        },
-      ],
+      parallelAxis: schema.map((item, index) => ({
+        dim: index,
+        name: item.text,
+        min: 0,
+        max: 1,
+      })),
       parallel: {
         left: 10,
         right: 20,
         bottom: 10,
-        top: 10,
+        top: 20,
         parallelAxisDefault: {
+          type: "value",
+          nameLocation: "end",
+          nameGap: 10,
+          nameTextStyle: {
+            color: "#D3D6DF",
+            fontSize: 12,
+          },
           axisLine: {
             lineStyle: {
               color: "#D3D6DF",
@@ -71,7 +68,7 @@ const ParallelPanel = () => {
         },
       ],
     };
-  }, []);
+  }, [data]);
 
   return (
     <div className={styles["parallel-panel"]}>

@@ -1,14 +1,6 @@
 import * as VIS2024 from "./assets/mock/VIS2024.json";
 import * as case2 from "./assets/mock/case2.json";
 import { INDICATES } from "./assets/mock/constant";
-import img0 from "./assets/imgs/0.png";
-import img1 from "./assets/imgs/1.png";
-import img2 from "./assets/imgs/2.png";
-import img3 from "./assets/imgs/3.png";
-import img4 from "./assets/imgs/4.png";
-import img5 from "./assets/imgs/5.png";
-import img6 from "./assets/imgs/6.png";
-import img7 from "./assets/imgs/7.png";
 import { BASE_URL } from "./services";
 const MOCK_DATA = VIS2024;
 
@@ -81,14 +73,14 @@ export const getKeyWordData = () => {
 };
 
 export const dataBJ = [
-  [1, 55, 9, 56, 0.46, 18, 6, "良"],
-  [2, 25, 11, 21, 0.65, 34, 9, "优"],
-  [3, 56, 7, 63, 0.3, 14, 5, "良"],
-  [4, 33, 7, 29, 0.33, 16, 6, "优"],
-  [5, 42, 24, 44, 0.76, 40, 16, "优"],
-  [6, 82, 58, 90, 1.77, 68, 33, "良"],
-  [7, 74, 49, 77, 1.46, 48, 27, "良"],
-  [8, 78, 55, 80, 1.29, 59, 29, "良"],
+  [0.15, 1, 0, 0, 0],
+  [0.38, 0.22, 0, 0, 0],
+  [0.13, 0.96, 0, 0, 0],
+  [0.24, 0.27, 0, 0.1, 0.1],
+  [0.15, 0.9, 0, 0, 0],
+  [0.34, 0.2, 0, 0, 0],
+  [0.15, 0.87, 0, 0, 0],
+  [0.19, 0.32, 0, 0, 0],
 ];
 
 export const schema = [
@@ -99,7 +91,7 @@ export const schema = [
   {
     name: "texture_geometry_coherency",
     index: 4,
-    text: " texture_geometry_coherency",
+    text: "texture_geometry_coherency",
   },
   { name: "low_level_texture", index: 5, text: "low_level_texture" },
   { name: "color", index: 6, text: "color" },
@@ -107,25 +99,26 @@ export const schema = [
 ];
 
 export const getParallelData = (id?: string | number) => {
-  if (!id) return;
+  // if (!id) return;
   const target3d = MOCK_DATA.ThreeD_candidates.find(
     (item) => item.target_id === id
   );
   const res = target3d?.image_id.views.map((item) => {
     return [
-      item.clip_similarity,
-      item.clip_I,
-      item.text_image_alignment,
-      item.threeD_plausibility,
-      item.texture_geometry_coherency,
-      item.low_level_texture,
-      item.color,
-      item.light,
+      Number(item.clip_similarity.toPrecision(2)),
+      Number(item.clip_I.toPrecision(2)),
+      Number(item.text_image_alignment.toPrecision(2)),
+      Number(item.threeD_plausibility.toPrecision(2)),
+      Number(item.texture_geometry_coherency.toPrecision(2)),
+      Number(item.low_level_texture.toPrecision(2)),
+      Number(item.color.toPrecision(2)),
+      Number(item.light.toPrecision(2)),
     ];
   });
 
-  console.log("getParallelData===", res);
+  console.log("getParallelData===", res, dataBJ);
   return res;
+  // return dataBJ;
 };
 
 export const getMesh = (id?: string | number) => {
