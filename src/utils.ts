@@ -149,6 +149,7 @@ export const getMesh = (id?: string | number) => {
       console.log("generate", resPath);
       return resPath;
     }
+    resPath = `${BASE_URL}${target3d.mesh_path.replace("./", "/")}`;
     console.log("retrieval", resPath);
     return resPath;
   }
