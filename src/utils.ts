@@ -41,7 +41,10 @@ export const getPerspectiveImages = (id: string | number) => {
 
     const path =
       target3d?.image_id.folder_path.search("TripoSR") !== -1
-        ? `${BASE_URL}${target3d?.image_id.folder_path}/${item.view_id}.png`
+        ? `${BASE_URL}${
+          target3d.image_id.folder_path.substring(target3d.image_id.folder_path.indexOf("/data", target3d.image_id.folder_path.indexOf("/data") + 1))
+          // target3d?.image_id.folder_path
+        }/${item.view_id}.png`
         : `${BASE_URL}${
             target3d?.image_id.folder_path.split(".")[1]
           }/render_512/${item.view_id}.png`;
