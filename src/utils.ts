@@ -1,4 +1,5 @@
 import * as VIS2024 from "./assets/mock/VIS2024.json";
+import * as palu from "./assets/mock/palu.json";
 import * as case2 from "./assets/mock/case2.json";
 import { INDICATES } from "./assets/mock/constant";
 import img0 from "./assets/imgs/0.png";
@@ -133,18 +134,22 @@ export const getParallelData = (id?: string | number) => {
 
 export const getMesh = (id?: string | number) => {
   if (!id) return;
-  // console.log("getMesh", id);
 
   const target3d = MOCK_DATA.ThreeD_candidates.find(
     (item) => item.target_id === id
   );
-  // console.log("getMesh===", target3d?.mesh_path.search("TripoSR"));
-  if (target3d?.mesh_path.search("TripoSR") !== -1) {
-    return `${BASE_URL}${target3d?.mesh_path}`;
-  }
-  const secondDataIndex = target3d.mesh_path.indexOf("/data", target3d.mesh_path.indexOf("/data") + 1);
-  if (secondDataIndex !== -1) {
-            const newPath = target3d.mesh_path.substring(secondDataIndex);
-            return `${BASE_URL}${newPath}`;
+  console.log("getMesh===", target3d?.mesh_path);
+  if (target3d) {
+    let resPath = `${BASE_URL}${target3d.mesh_path}`;
+    // 检查路径中是否包含特定字符串，并移除它
+    const removePath = "/data/threestudio/pp_server";
+    if (target3d.mesh_path.includes(removePath)) {
+      // 直接替换掉需要删除的部分为空字符串，从而移除它
+      resPath = `${BASE_URL}${target3d.mesh_path.replace(removePath, "")}`;
+      console.log("generate", resPath);
+      return resPath;
+    }
+    console.log("retrieval", resPath);
+    return resPath;
   }
 };
