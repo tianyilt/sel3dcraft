@@ -1,9 +1,10 @@
 import * as VIS2024 from "./assets/mock/VIS2024.json";
+import * as tiger from "./assets/mock/tiger.json";
 import * as palu from "./assets/mock/palu.json";
 import * as case2 from "./assets/mock/case2.json";
 import { INDICATES } from "./assets/mock/constant";
 import { BASE_URL } from "./services";
-const MOCK_DATA = VIS2024;
+const MOCK_DATA = tiger;
 
 export const getImageCandidates = () => {
   const res = MOCK_DATA.image_candidates.map((item) => {
