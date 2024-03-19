@@ -140,7 +140,7 @@ const ImageBrowser = () => {
                 </div>
               </div>
               <div className={styles["details-item-prompt"]}>
-                <div className={styles["details-item-prompt-title"]}>Score</div>
+                <div className={styles["details-item-prompt-title"]}>3DF Score</div>
                 <div className={styles["details-item-prompt-data"]}>
                   <Rate disabled value={currentImage.score} />
                 </div>
