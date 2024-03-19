@@ -7,7 +7,58 @@ import img2 from "./assets/imgs/2.png";
 import img3 from "./assets/imgs/3.png";
 import img4 from "./assets/imgs/4.png";
 import img5 from "./assets/imgs/5.png";
+import img6 from "./assets/imgs/6.png";
+import img7 from "./assets/imgs/7.png";
+import { BASE_URL } from "./services";
 const MOCK_DATA = VIS2024;
+
+export const getImageCandidates = () => {
+  const res = MOCK_DATA.image_candidates.map((item) => {
+    const url =
+      item.source === "T2I" ? `${BASE_URL}/${item.image}` : item.image;
+
+    return {
+      ...item,
+      image: url,
+    };
+  });
+  console.log("image_candidates===", res);
+
+  return res;
+};
+
+export const getPerspectiveImages = (id: string | number) => {
+  const target3d = MOCK_DATA.ThreeD_candidates.find(
+    (item) => item.target_id === id
+  );
+
+  let minRadius = Number.MAX_VALUE;
+  let maxRadius = Number.MIN_VALUE;
+
+  const res = target3d?.image_id.views.map((item) => {
+    minRadius = Math.min(minRadius, item.clip_I);
+    maxRadius = Math.max(maxRadius, item.clip_I);
+
+    const path =
+      target3d?.image_id.folder_path.search("TripoSR") !== -1
+        ? `${BASE_URL}${target3d?.image_id.folder_path}/${item.view_id}.png`
+        : `${BASE_URL}${
+            target3d?.image_id.folder_path.split(".")[1]
+          }/render_512/${item.view_id}.png`;
+    return {
+      image: path,
+      angle: item.view_degree,
+      value: item.clip_I,
+    };
+  });
+
+  console.log("getPerspectiveImages===", res, minRadius, maxRadius);
+  return {
+    perspectiveImages: res ?? [],
+    maxRadius,
+    minRadius,
+  };
+};
 
 export const getKeyWordIndicates = () => {
   return INDICATES;
@@ -29,44 +80,6 @@ export const getKeyWordData = () => {
   return res;
 };
 
-export const getPerspectiveImages = (id: string | number) => {
-  // const target3d = MOCK_DATA.ThreeD_candidates.find(
-  //   (item) => item.target_id === id
-  // );
-  return [
-    {
-      image: img0,
-      angle: 10,
-      value: 3,
-    },
-    {
-      image: img1,
-      angle: 110,
-      value: 4,
-    },
-    {
-      image: img2,
-      angle: 45,
-      value: 2,
-    },
-    {
-      image: img3,
-      angle: 90,
-      value: 8,
-    },
-    {
-      image: img4,
-      angle: 190,
-      value: 2,
-    },
-    {
-      image: img5,
-      angle: 280,
-      value: 9,
-    },
-  ];
-};
-
 export const dataBJ = [
   [1, 55, 9, 56, 0.46, 18, 6, "良"],
   [2, 25, 11, 21, 0.65, 34, 9, "优"],
@@ -78,6 +91,53 @@ export const dataBJ = [
   [8, 78, 55, 80, 1.29, 59, 29, "良"],
 ];
 
-export const getParallelData = () => {
-  return dataBJ;
+export const schema = [
+  { name: "clip_similarity", index: 0, text: "clip_similarity" },
+  { name: "clip_I", index: 1, text: "clip_I" },
+  { name: "text_image_alignment", index: 2, text: "text_image_alignment" },
+  { name: "threeD_plausibility", index: 3, text: "threeD_plausibility" },
+  {
+    name: "texture_geometry_coherency",
+    index: 4,
+    text: " texture_geometry_coherency",
+  },
+  { name: "low_level_texture", index: 5, text: "low_level_texture" },
+  { name: "color", index: 6, text: "color" },
+  { name: "light", index: 7, text: "light" },
+];
+
+export const getParallelData = (id?: string | number) => {
+  if (!id) return;
+  const target3d = MOCK_DATA.ThreeD_candidates.find(
+    (item) => item.target_id === id
+  );
+  const res = target3d?.image_id.views.map((item) => {
+    return [
+      item.clip_similarity,
+      item.clip_I,
+      item.text_image_alignment,
+      item.threeD_plausibility,
+      item.texture_geometry_coherency,
+      item.low_level_texture,
+      item.color,
+      item.light,
+    ];
+  });
+
+  console.log("getParallelData===", res);
+  return res;
+};
+
+export const getMesh = (id?: string | number) => {
+  if (!id) return;
+  // console.log("getMesh", id);
+
+  const target3d = MOCK_DATA.ThreeD_candidates.find(
+    (item) => item.target_id === id
+  );
+  // console.log("getMesh===", target3d?.mesh_path.search("TripoSR"));
+  if (target3d?.mesh_path.search("TripoSR") !== -1) {
+    return `${BASE_URL}${target3d?.mesh_path}`;
+  }
+  return `${BASE_URL}${target3d?.mesh_path.split(".")[1]}.glb`;
 };

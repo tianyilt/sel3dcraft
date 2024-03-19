@@ -9,15 +9,22 @@ import * as THREE from "three";
 import ReactECharts from "echarts-for-react";
 import { Progress } from "antd";
 import * as d3 from "d3";
+import { getMesh } from "../../utils";
 
 const colors = d3.schemeTableau10;
 
-function Model() {
-  const result = useLoader(GLTFLoader, "./2.glb");
-  return <primitive object={result.scene} scale={4} />;
+function Model({ url = "./2.glb" }) {
+  const result = useLoader(GLTFLoader, url);
+  return <primitive object={result.scene} />;
 }
 
 const LocalExploration = () => {
+  const { selectedImageId } = useSelector((state: RootState) => {
+    return state.parameter;
+  });
+
+  const url = getMesh(selectedImageId);
+  // const url = undefined;
   const option = useMemo(() => {
     return {
       // legend: {
@@ -55,7 +62,7 @@ const LocalExploration = () => {
       <div className={styles["result-3d"]}>
         <Canvas>
           <Suspense fallback={null}>
-            <Model />
+            <Model url={url} />
             <OrbitControls autoRotate />
             <Environment preset="sunset" />
           </Suspense>

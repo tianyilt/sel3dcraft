@@ -3,24 +3,18 @@ import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import styles from "./index.module.scss";
 import ReactECharts from "echarts-for-react";
-import { getParallelData, getPerspectiveImages } from "../../utils";
+import { getParallelData, getPerspectiveImages, schema } from "../../utils";
 import { Image } from "antd";
 import * as d3 from "d3";
 
-const schema = [
-  { name: "date", index: 0, text: "日期" },
-  { name: "AQIindex", index: 1, text: "AQI" },
-  { name: "PM25", index: 2, text: "PM2.5" },
-  { name: "PM10", index: 3, text: "PM10" },
-  { name: "CO", index: 4, text: " CO" },
-  { name: "NO2", index: 5, text: "NO2" },
-  { name: "SO2", index: 6, text: "SO2" },
-  { name: "等级", index: 7, text: "等级" },
-];
 const colors = d3.schemeTableau10;
 const ParallelPanel = () => {
-  const perspectiveImages = getPerspectiveImages("sss");
-  const data = getParallelData();
+  const { selectedImageId } = useSelector((state: RootState) => {
+    return state.parameter;
+  });
+
+  const { perspectiveImages } = getPerspectiveImages(selectedImageId ?? 0);
+  const data = getParallelData(selectedImageId ?? 0);
 
   const option = useMemo(() => {
     return {
@@ -28,9 +22,6 @@ const ParallelPanel = () => {
         {
           dim: 0,
           name: schema[0].text,
-          inverse: true,
-          max: 31,
-          nameLocation: "start",
         },
         { dim: 1, name: schema[1].text },
         { dim: 2, name: schema[2].text },
@@ -41,8 +32,6 @@ const ParallelPanel = () => {
         {
           dim: 7,
           name: schema[7].text,
-          type: "category",
-          data: ["优", "良", "轻度污染", "中度污染", "重度污染", "严重污染"],
         },
       ],
       parallel: {
@@ -90,7 +79,7 @@ const ParallelPanel = () => {
         <div className={styles["legend"]}>
           {perspectiveImages.map((item, index) => {
             return (
-              <div className={styles["legend-item"]}>
+              <div className={styles["legend-item"]} key={index}>
                 <Image src={item.image} width={80} />
                 <div
                   className={styles["dot"]}
@@ -102,8 +91,8 @@ const ParallelPanel = () => {
         </div>
         <div className={styles["abnormal-legend"]}>
           <h4 style={{ marginRight: 4 }}>Abnormal: </h4>
-          {perspectiveImages.map((item) => {
-            return <Image src={item.image} width={40} />;
+          {perspectiveImages.map((item, index) => {
+            return <Image src={item.image} width={40} key={index} />;
           })}
         </div>
       </div>

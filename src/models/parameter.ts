@@ -1,6 +1,7 @@
 import { USER_STATE_DEFAULT } from "../assets/mock/userState-default";
 import { ImageCandidatesData, getUserState, userStateData } from "../services";
 import { Dispatch, RootState } from "../store";
+import { getImageCandidates } from "../utils";
 
 export interface parameterData {
   promptData: string;
@@ -11,15 +12,18 @@ export interface parameterData {
 
 export interface storeProps {
   userState: userStateData;
+  image_candidates: any[];
   parameter: parameterData;
   isShowOverlay: boolean;
   showCoordinate: boolean;
   selectedImageId?: number | string;
   hoverWord?: string;
+  currentImage?: any;
 }
 
 const initialState: storeProps = {
   userState: USER_STATE_DEFAULT,
+  image_candidates: getImageCandidates(),
   // userState: {
   //   interface_params: "",
   //   current_prompt: "string",
@@ -34,7 +38,6 @@ const initialState: storeProps = {
     randomSeedData: 0,
   },
   isShowOverlay: false,
-  selectedImageId: 1,
   showCoordinate: true,
 };
 

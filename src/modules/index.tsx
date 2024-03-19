@@ -50,7 +50,6 @@ const MainInterface = () => {
           {/* <ImageBrowser2 /> */}
           <ImageBrowser3 />
           <div className={styles["bottom-panel"]}>
-            {/* <ThreeDExploration /> */}
             <ParallelPanel />
           </div>
         </div>

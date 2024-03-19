@@ -21,12 +21,16 @@ const ImageBrowser = () => {
   const $container = useRef<any>(null);
   const $images = useRef<SVGSVGElement>(null);
   const { updateState } = useDispatch<Dispatch>().parameter;
-  const { userState, isShowOverlay, hoverWord, selectedImageId } = useSelector(
-    (state: RootState) => {
-      return state.parameter;
-    }
-  );
-  const { image_candidates } = userState;
+  const {
+    userState,
+    isShowOverlay,
+    image_candidates,
+    hoverWord,
+    selectedImageId,
+  } = useSelector((state: RootState) => {
+    return state.parameter;
+  });
+  // const { image_candidates } = userState;
 
   const [transform, setTransform] = useState<any>(DEFAULT);
   const [width, setWidth] = useState<number>(DefaultWidth);
@@ -44,12 +48,14 @@ const ImageBrowser = () => {
     setImageTooltipTopPosition(node.y);
     setCurrentImage(node);
   }, []);
-  const onMouseOut = useCallback((node: any) => {
+  const onMouseOut = useCallback(() => {
     setShowImageTooltip(false);
     // setCurrentImage(null);
   }, []);
 
   const onClick = useCallback((node: any) => {
+    console.log("onclick", node);
+
     updateState({ selectedImageId: node.id });
   }, []);
 
@@ -94,7 +100,7 @@ const ImageBrowser = () => {
 
   const zoom = d3
     .zoom()
-    .scaleExtent([0.1, 2])
+    .scaleExtent([0.1, 10])
     .translateExtent([
       [-width, -height],
       [width * 2, height * 2],

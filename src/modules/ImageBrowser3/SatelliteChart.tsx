@@ -33,12 +33,19 @@ interface SatelliteChartProps {
 const SatelliteChart = (props: SatelliteChartProps) => {
   const { node, x, y, transform, onMouseOver, onMouseOut, onClick } = props;
   const $nodeWrapper = useRef<SVGSVGElement>(null);
-  const perspectiveImages = getPerspectiveImages(node.target_id);
+  // const { perspectiveImages, maxRadius, minRadius } = getPerspectiveImages(
+  //   node.id
+  // );
+  const { perspectiveImages, maxRadius, minRadius } = useMemo(
+    () => getPerspectiveImages(node.id),
+    [node]
+  );
+
   const isDisplay = useMemo(() => {
     return transform.k < 0.8 ? "none" : "block";
     // return "none";
   }, [transform]);
-  // console.log(x, y, transform);
+  // console.log(node, x, y, transform);
 
   const angleScale = useMemo(
     () =>
@@ -50,7 +57,10 @@ const SatelliteChart = (props: SatelliteChartProps) => {
   );
 
   const radiusScale = useMemo(() => {
-    return d3.scaleRadial().domain([10, 1]).range([innerRadius, outerRadius]);
+    return d3
+      .scaleRadial()
+      .domain([maxRadius, minRadius])
+      .range([innerRadius, outerRadius]);
   }, []);
 
   // const color = useMemo(
@@ -84,7 +94,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         className="center-image"
         onMouseOver={() => onMouseOver(node)}
         onMouseOut={onMouseOut}
-        onClick={onClick}
+        onClick={() => onClick(node)}
       >
         <defs>
           <mask id="circle-mask">
@@ -121,14 +131,15 @@ const SatelliteChart = (props: SatelliteChartProps) => {
                   dy="0.2em"
                   fill={color[index]}
                   stroke="white"
-                  strokeWidth={2}
+                  strokeWidth={1}
+                  fontSize={8}
                   paintOrder="stroke"
                   transform={`translate(${d3.pointRadial(
                     angleScale(135),
                     -radiusScale(r)
                   )})`}
                 >
-                  {r.toFixed(0)}
+                  {r.toFixed(2)}
                 </text>
               </React.Fragment>
             );
