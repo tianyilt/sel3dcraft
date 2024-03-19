@@ -33,7 +33,10 @@ export const getPerspectiveImages = (id: string | number) => {
 
     const path =
       target3d?.image_id.folder_path.search("TripoSR") !== -1
-        ? `${BASE_URL}${target3d?.image_id.folder_path}/${item.view_id}.png`
+        ? `${BASE_URL}${
+          target3d.image_id.folder_path.substring(target3d.image_id.folder_path.indexOf("/data", target3d.image_id.folder_path.indexOf("/data") + 1))
+          // target3d?.image_id.folder_path
+        }/${item.view_id}.png`
         : `${BASE_URL}${
             target3d?.image_id.folder_path.split(".")[1]
           }/render_512/${item.view_id}.png`;
@@ -132,5 +135,9 @@ export const getMesh = (id?: string | number) => {
   if (target3d?.mesh_path.search("TripoSR") !== -1) {
     return `${BASE_URL}${target3d?.mesh_path}`;
   }
-  return `${BASE_URL}${target3d?.mesh_path.split(".")[1]}.glb`;
+  const secondDataIndex = target3d.mesh_path.indexOf("/data", target3d.mesh_path.indexOf("/data") + 1);
+  if (secondDataIndex !== -1) {
+            const newPath = target3d.mesh_path.substring(secondDataIndex);
+            return `${BASE_URL}${newPath}`;
+  }
 };
