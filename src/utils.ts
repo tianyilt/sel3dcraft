@@ -52,7 +52,7 @@ export const getPerspectiveImages = (id: string | number) => {
           }/render_512/${item.view_id}.png`;
     return {
       image: path,
-      angle: item.view_degree,
+      angle: item.view_id*45,
       value: item.clip_I,
     };
   });
