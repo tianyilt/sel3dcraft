@@ -139,5 +139,9 @@ export const getMesh = (id?: string | number) => {
   if (target3d?.mesh_path.search("TripoSR") !== -1) {
     return `${BASE_URL}${target3d?.mesh_path}`;
   }
-  return `${BASE_URL}${target3d?.mesh_path.split(".")[1]}.glb`;
+  const secondDataIndex = target3d.mesh_path.indexOf("/data", target3d.mesh_path.indexOf("/data") + 1);
+  if (secondDataIndex !== -1) {
+            const newPath = target3d.mesh_path.substring(secondDataIndex);
+            return `${BASE_URL}${newPath}`;
+  }
 };
