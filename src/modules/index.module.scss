@@ -10,46 +10,6 @@
   display: flex;
   align-items: flex-start;
 
-  // .header {
-  //   height: 48px;
-  //   background-color: rgb(73, 73, 73);
-  //   display: flex;
-  //   flex-direction: row;
-  //   justify-content: space-between;
-  //   .main-header {
-  //     color: white;
-  //     font-size: 32px;
-  //     line-height: 48px;
-  //     padding-left: 20px;
-  //     font-family: "Phosphate-Inline";
-  //   }
-  //   .header-content {
-  //     display: flex;
-  //     flex-direction: row;
-  //     justify-content: center;
-
-  //     padding-right: 20px;
-
-  //     .header-content-text {
-  //       color: white;
-  //       font-size: 24px;
-  //       line-height: 48px;
-  //       font-family: "Phosphate-Inline";
-  //     }
-  //     .header-divider {
-  //       width: 1px;
-  //       height: 30px;
-  //       margin: 9px 18px;
-  //       background-color: white;
-  //     }
-  //     .header-content-icon {
-  //       color: white;
-  //       font-size: 24px;
-  //       line-height: 48px;
-  //     }
-  //   }
-  // }
-
   .left-side {
     width: 25%;
     height: 100%;
@@ -59,6 +19,9 @@
     align-items: flex-start;
     gap: 1.5rem;
     border-right: 1px solid #b3aeae;
+    .text-exp {
+      flex: 1;
+    }
   }
   .center {
     flex: 1;

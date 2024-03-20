@@ -5,10 +5,8 @@ import { getKeyWordData, getKeyWordIndicates } from "../../utils";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Dispatch, RootState } from "../../store";
-import WordCloudPage from "./WordCloudPage";
-const scale = 1.5
-const width = 500*scale;
-const height = 800*scale;
+const width = 500;
+const height = 650;
 const sizeArr = [] as any[];
 const colorArr = [] as any[];
 
@@ -40,7 +38,7 @@ const TextExploration = () => {
     d3.schemeTableau10
   );
 
-  const scaleFactors = [1, 1, 1, 1,1,1,1,1];
+  const scaleFactors = [1, 1, 1, 1, 1, 1, 1, 1];
 
   const initWordCloud = useCallback((leaf: any) => {
     let index = 0;
@@ -122,8 +120,11 @@ const TextExploration = () => {
     svg
       .attr("viewBox", [0, 0, width, height])
       .attr("width", width)
-      .attr("height", height)
-      .attr("style", "max-width: 100%; height: auto; font: 10px sans-serif;");
+      // .attr("height", height)
+      .attr(
+        "style",
+        "max-width: 100%; max-height: 100%; font: 10px sans-serif;"
+      );
 
     // Add a cell for each leaf of the hierarchy.
     const leaf = svg
