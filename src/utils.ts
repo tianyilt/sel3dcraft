@@ -30,8 +30,8 @@ export const getPerspectiveImages = (id: string | number) => {
   let maxRadius = Number.MIN_VALUE;
 
   const res = target3d?.image_id.views.map((item) => {
-    minRadius = Math.min(minRadius, item.clip_I);
-    maxRadius = Math.max(maxRadius, item.clip_I);
+    minRadius = Math.min(minRadius, item.threeD_plausibility);
+    maxRadius = Math.max(maxRadius, item.threeD_plausibility);
 
     const path =
       target3d?.image_id.folder_path.search("TripoSR") !== -1
@@ -50,8 +50,10 @@ export const getPerspectiveImages = (id: string | number) => {
     return {
       image: `${path}.png`,
       image_abnormal: `${path}_abnormal.png`,
-      angle: item.view_id * 45,
-      value: item.clip_I,
+      angle: item.view_id*15,
+      // angle: target3d?.image_id.folder_path.search("TripoSR") !== -1
+      // ? item.view_degree:item.view_id * 45,
+      value: item.threeD_plausibility,
     };
   });
 

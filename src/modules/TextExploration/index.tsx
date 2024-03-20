@@ -6,9 +6,9 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import WordCloudPage from "./WordCloudPage";
-
-const width = 500;
-const height = 600;
+const scale = 1.5
+const width = 500*scale;
+const height = 800*scale;
 const sizeArr = [] as any[];
 const colorArr = [] as any[];
 
@@ -40,6 +40,8 @@ const TextExploration = () => {
     d3.schemeTableau10
   );
 
+  const scaleFactors = [1, 1, 1, 1,1,1,1,1];
+
   const initWordCloud = useCallback((leaf: any) => {
     let index = 0;
 
@@ -57,9 +59,10 @@ const TextExploration = () => {
         .attr("y", d.y0)
         .attr("font-family", "sans-serif")
         .attr("text-anchor", "middle");
-
+      const scaleFactor = scaleFactors[index] || 1; // 如果 index 超出了 scaleFactors 的范围,默认为 1
       const cloud = d3Cloud()
-        .size([d.x1 - d.x0, d.y1 - d.y0])
+        // .size([d.x1 - d.x0, d.y1 - d.y0])
+        .size([(d.x1 - d.x0) * scaleFactor, (d.y1 - d.y0) * scaleFactor])
         .words(wordCloudData[index])
         .fontSize((d, i) => 8 + i) // todo fontScale
         .padding(1)
