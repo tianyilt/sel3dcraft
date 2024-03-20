@@ -4,35 +4,35 @@ export const INDICATES = {
   children: [
     {
       name: "analytics",
-      children: [{ name: "AgglomerativeCluster", value: 3938 }],
+      children: [{ name: "AgglomerativeCluster", value: 120 }],
     },
     {
       name: "animate",
-      children: [{ name: "ArrayInterpolator", value: 1983 }],
+      children: [{ name: "ArrayInterpolator", value: 120 }],
     },
     {
       name: "data",
-      children: [{ name: "Converters", value: 1721 }],
+      children: [{ name: "Converters", value: 120 }],
     },
     {
       name: "display",
-      children: [{ name: "DirtySprite", value: 8833 }],
+      children: [{ name: "DirtySprite", value: 120 }],
     },
     {
       name: "flex",
-      children: [{ name: "FlareVis", value: 4116 }],
+      children: [{ name: "FlareVis", value: 60 }],
     },
     {
       name: "flex1",
-      children: [{ name: "FlareVis1", value: 8599 }],
+      children: [{ name: "FlareVis1", value: 60 }],
     },
     {
       name: "flex2",
-      children: [{ name: "FlareVis2", value: 3300 }],
+      children: [{ name: "FlareVis2", value: 60 }],
     },
     {
       name: "flex3",
-      children: [{ name: "FlareVis3", value: 3009 }],
+      children: [{ name: "FlareVis3", value: 60 }],
     },
   ],
 };

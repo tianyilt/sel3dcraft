@@ -12,7 +12,7 @@ const ParameterConfigration = () => {
   });
   const { negativePromptData, promptData, guidanceScaleData, randomSeedData } =
     parameter;
-  const { GetUserState } = useDispatch<Dispatch>().parameter;
+  const { GetUserState, updateState } = useDispatch<Dispatch>().parameter;
   // const { updateImageBrowserState } = useDispatch<Dispatch>().imageBrowser;
   const [currentPrompt, setCurrentPrompt] = useState<string>("");
   const [currentNegativePrompt, setCurrentNegativePrompt] =
@@ -33,6 +33,11 @@ const ParameterConfigration = () => {
       //   guidanceScaleData: currentGuidanceScale,
       //   randomSeedData: currentRandomSeed,
       // });
+
+      updateState({
+        isShowOverlay: true,
+      });
+
       GetUserState({
         promptData: currentPrompt,
         negativePromptData: currentNegativePrompt,

@@ -88,6 +88,7 @@ const parameter = {
       dispatch.parameter.updateState({
         ...payload,
         userState: res,
+        isShowOverlay: false,
       });
     },
   }),

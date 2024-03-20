@@ -4,12 +4,9 @@ import ParameterConfigration from "./ParameterConfigration";
 import LocalExploration from "./LocalExploration";
 import TextExploration from "./TextExploration";
 import ImageBrowser from "./ImageBrowser";
-import ImageBrowser2 from "./ImageBrowser2";
-import ImageBrowser3 from "./ImageBrowser3";
-import cx from "classnames";
-import { Switch } from "antd";
 import ParallelPanel from "./ParallelPanel";
 import Reasons from "./Reasons";
+import AttentionView from "./AttentionView";
 
 const MainInterface = () => {
   return (
@@ -47,8 +44,7 @@ const MainInterface = () => {
         </div>
 
         <div className={styles["wrapper"]}>
-          {/* <ImageBrowser2 /> */}
-          <ImageBrowser3 />
+          <ImageBrowser />
           <div className={styles["bottom-panel"]}>
             <ParallelPanel />
           </div>
@@ -61,6 +57,9 @@ const MainInterface = () => {
         </section>
         <section className={styles["local-exp"]}>
           <Reasons />
+        </section>
+        <section className={styles["local-exp"]}>
+          <AttentionView />
         </section>
       </div>
     </div>

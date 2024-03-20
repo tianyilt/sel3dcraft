@@ -3,11 +3,7 @@ import styles from "./index.module.scss";
 import * as d3 from "d3";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
-import { Checkbox, Rate } from "antd";
-import type { CheckboxChangeEvent } from "antd/es/checkbox";
-import { imageData } from "../../models/imageBrowser";
 import { Spin } from "antd";
-import { getImageDetail } from "../../services";
 import React from "react";
 import { getPerspectiveImages } from "../../utils";
 
