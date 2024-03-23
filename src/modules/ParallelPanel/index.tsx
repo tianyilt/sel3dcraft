@@ -26,7 +26,7 @@ const ParallelPanel = () => {
       })),
       parallel: {
         left: 10,
-        right: 20,
+        right: 30,
         bottom: 10,
         top: 20,
         parallelAxisDefault: {
@@ -35,7 +35,7 @@ const ParallelPanel = () => {
           nameGap: 10,
           nameTextStyle: {
             color: "#D3D6DF",
-            fontSize: 12,
+            fontSize: 10,
           },
           axisLine: {
             lineStyle: {

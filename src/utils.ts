@@ -50,14 +50,14 @@ export const getPerspectiveImages = (id: string | number) => {
     return {
       image: `${path}.png`,
       image_abnormal: `${path}_abnormal.png`,
-      angle: item.view_id*15,
+      angle: item.view_id * 15,
       // angle: target3d?.image_id.folder_path.search("TripoSR") !== -1
       // ? item.view_degree:item.view_id * 45,
       value: item.threeD_plausibility,
     };
   });
 
-  console.log("getPerspectiveImages===", res, minRadius, maxRadius);
+  // console.log("getPerspectiveImages===", res, minRadius, maxRadius);
   return {
     perspectiveImages: res ?? [],
     maxRadius,
@@ -86,16 +86,16 @@ export const getKeyWordData = () => {
 };
 
 export const schema = [
-  { name: "clip_similarity", index: 0, text: "clip_similarity" },
-  { name: "clip_I", index: 1, text: "clip_I" },
-  { name: "text_image_alignment", index: 2, text: "text_image_alignment" },
-  { name: "threeD_plausibility", index: 3, text: "threeD_plausibility" },
+  { name: "text_image_alignment", index: 2, text: "T-I Alignment" },
+  { name: "threeD_plausibility", index: 3, text: "3D Plausibility" },
   {
     name: "texture_geometry_coherency",
     index: 4,
-    text: "texture_geometry_coherency",
+    text: "T-G Coherency",
   },
-  { name: "low_level_texture", index: 5, text: "low_level_texture" },
+  { name: "low_level_texture", index: 5, text: "Low-Level Texture" },
+  { name: "clip_similarity", index: 0, text: "clip_similarity" },
+  { name: "clip_I", index: 1, text: "clip_I" },
   { name: "color", index: 6, text: "color" },
   { name: "light", index: 7, text: "light" },
 ];
@@ -107,12 +107,12 @@ export const getParallelData = (id?: string | number) => {
   );
   const res = target3d?.image_id.views.map((item) => {
     return [
-      Number(item.clip_similarity.toPrecision(2)),
-      Number(item.clip_I.toPrecision(2)),
       Number(item.text_image_alignment.toPrecision(2)),
       Number(item.threeD_plausibility.toPrecision(2)),
       Number(item.texture_geometry_coherency.toPrecision(2)),
       Number(item.low_level_texture.toPrecision(2)),
+      Number(item.clip_similarity.toPrecision(2)),
+      Number(item.clip_I.toPrecision(2)),
       Number(item.color.toPrecision(2)),
       Number(item.light.toPrecision(2)),
     ];

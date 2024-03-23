@@ -3,7 +3,7 @@ import styles from "./index.module.scss";
 import * as d3 from "d3";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
-import { Spin } from "antd";
+import { Spin, message } from "antd";
 import React from "react";
 import { getPerspectiveImages } from "../../utils";
 
@@ -36,6 +36,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
     () => getPerspectiveImages(node.id),
     [node]
   );
+  const isUnsuitable = useMemo(() => node.ThreeD_suitable_score < 0.7, [node]);
 
   const isDisplay = useMemo(() => {
     return transform.k < 0.8 ? "none" : "block";
@@ -89,55 +90,6 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         transform.k * node.ThreeD_suitable_score
       })`}
     >
-      {/* center image */}
-      <g
-        className="center-image"
-        onMouseOver={() => onMouseOver(node)}
-        onMouseOut={onMouseOut}
-        onClick={() => onClick(node)}
-      >
-        <defs>
-          <mask id="circle-mask">
-            <circle r={imgWidth} fill="white" />
-          </mask>
-        </defs>
-        {/* <rect
-          width={imgWidth * 2}
-          height={imgWidth * 2}
-          transform={`translate(-${imgWidth},-${imgWidth})`}
-          style={{
-            display:
-              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
-              (selectedImageId && selectedImageId === node.id)
-                ? "block"
-                : "none",
-            fill: "transparent",
-            strokeWidth: "3px",
-            stroke:
-              selectedImageId && selectedImageId === node.id ? "red" : "orange",
-          }}
-        ></rect> */}
-        <image
-          href={node.image}
-          x={-imgWidth}
-          y={-imgWidth}
-          width={imgWidth * 2}
-          height={imgWidth * 2}
-          mask="url(#circle-mask)"
-        ></image>
-        <circle
-          r={imgWidth}
-          fill={selectedImageId && selectedImageId === node.id ? "red" : "blue"}
-          opacity={0.2}
-          style={{
-            display:
-              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
-              (selectedImageId && selectedImageId === node.id)
-                ? "block"
-                : "none",
-          }}
-        />
-      </g>
       {/* circular coordinate */}
       <g className="circular-coor" textAnchor="middle" display={isDisplay}>
         {radiusScale
@@ -151,11 +103,13 @@ const SatelliteChart = (props: SatelliteChartProps) => {
                   stroke={color[index]}
                   strokeWidth={1}
                   r={radiusScale(r)}
-                  fill="none"
+                  fill={isUnsuitable && index == 0 ? "grey" : "none"}
+                  opacity={isUnsuitable && index == 0 ? 0.2 : 1}
                 ></circle>
                 <text
                   dy="0.2em"
                   fill={color[index]}
+                  opacity={isUnsuitable ? 0.5 : 1}
                   stroke="white"
                   strokeWidth={1}
                   fontSize={8}
@@ -210,7 +164,9 @@ const SatelliteChart = (props: SatelliteChartProps) => {
                   <circle r={pImgWidth * 0.8} fill="white" />
                 </mask>
               </defs>
+
               <image
+                opacity={isUnsuitable ? 0.5 : 1}
                 href={item.image}
                 x={-pImgWidth}
                 y={-pImgWidth}
@@ -221,6 +177,64 @@ const SatelliteChart = (props: SatelliteChartProps) => {
             </g>
           );
         })}
+      </g>
+      {/* center image */}
+      <g
+        className="center-image"
+        onMouseOver={() => onMouseOver(node)}
+        onMouseOut={onMouseOut}
+        onClick={() =>
+          isUnsuitable ? message.info("不可生成3d模型") : onClick(node)
+        }
+      >
+        <defs>
+          <mask id="circle-mask">
+            <circle r={imgWidth} fill="white" />
+          </mask>
+        </defs>
+        {/* <rect
+          width={imgWidth * 2}
+          height={imgWidth * 2}
+          transform={`translate(-${imgWidth},-${imgWidth})`}
+          style={{
+            display:
+              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
+              (selectedImageId && selectedImageId === node.id)
+                ? "block"
+                : "none",
+            fill: "transparent",
+            strokeWidth: "3px",
+            stroke:
+              selectedImageId && selectedImageId === node.id ? "red" : "orange",
+          }}
+        ></rect> */}
+        <image
+          href={node.image}
+          x={-imgWidth}
+          y={-imgWidth}
+          width={imgWidth * 2}
+          height={imgWidth * 2}
+          mask="url(#circle-mask)"
+        ></image>
+        <circle
+          r={imgWidth}
+          fill={
+            selectedImageId && selectedImageId === node.id
+              ? "red"
+              : isUnsuitable
+              ? "grey"
+              : "blue"
+          }
+          opacity={0.2}
+          style={{
+            display:
+              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
+              (selectedImageId && selectedImageId === node.id) ||
+              isUnsuitable
+                ? "block"
+                : "none",
+          }}
+        />
       </g>
     </g>
   );

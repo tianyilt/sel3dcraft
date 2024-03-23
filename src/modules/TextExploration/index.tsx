@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 const width = 500;
-const height = 650;
+const height = 700;
 const sizeArr = [] as any[];
 const colorArr = [] as any[];
 
@@ -36,6 +36,12 @@ const TextExploration = () => {
   const treeMapColorScale = d3.scaleOrdinal(
     indicates.children.map((d) => d.name),
     d3.schemeTableau10
+  );
+
+  console.log(
+    "=========",
+
+    indicates.children.map((d) => d.name)
   );
 
   const scaleFactors = [1, 1, 1, 1, 1, 1, 1, 1];
@@ -157,6 +163,17 @@ const TextExploration = () => {
   return (
     <div className={styles["image-selection-panel"]}>
       <h2>Text Exploration</h2>
+      <div className={styles["legend-wrap"]}>
+        {indicates.children?.map((d) => (
+          <div className={styles["legend-wrap-item"]} key={d.name}>
+            <div
+              className={styles["legend"]}
+              style={{ backgroundColor: treeMapColorScale(d.name) }}
+            ></div>
+            <div className={styles["label"]}>{d.label}</div>
+          </div>
+        ))}
+      </div>
       <div className={styles["words-examples"]}>
         {/* <WordCloudPage /> */}
         <svg ref={$container}></svg>

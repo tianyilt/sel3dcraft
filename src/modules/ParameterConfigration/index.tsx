@@ -20,7 +20,7 @@ const ParameterConfigration = () => {
   const [currentGuidanceScale, setCurrentGuidanceScale] = useState<
     [number, number]
   >([0, 0]);
-  const [currentRandomSeed, setCurrentRandomSeed] = useState<number>(0);
+  const [currentRandomSeed, setCurrentRandomSeed] = useState<number>(10);
 
   const generateClick = () => {
     if (currentPrompt === "") {
@@ -93,22 +93,6 @@ const ParameterConfigration = () => {
           placeholder="Negative prompt (optional)"
           className={styles["prompt-textarea"]}
         />
-      </div>
-      <div className={styles["guidance-scale"]}>
-        <h4>Guidance Scale</h4>
-        <Slider
-          className={styles["guidance-scale-slider"]}
-          range
-          max={50}
-          min={0}
-          step={1}
-          marks={{ 0: "0", 50: "50" }}
-          value={currentGuidanceScale}
-          onChange={sliderOnChange}
-        />
-        <div className={styles["guidance-scale-hint"]}>
-          Current Value: {currentGuidanceScale[0]}~{currentGuidanceScale[1]}
-        </div>
       </div>
       <div className={styles["random-seed"]}>
         <div className={styles["random-seed-title"]}>
