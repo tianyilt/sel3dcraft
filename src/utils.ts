@@ -1,5 +1,5 @@
 import * as VIS2024 from "./assets/mock/VIS2024.json";
-import * as tiger from "./assets/mock/tiger3.json";
+import * as tiger from "./assets/mock/tiger.json";
 import * as palu from "./assets/mock/palu.json";
 import * as case2 from "./assets/mock/case2.json";
 import { INDICATES } from "./assets/mock/constant";
