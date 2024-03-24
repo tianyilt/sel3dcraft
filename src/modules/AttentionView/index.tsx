@@ -60,10 +60,6 @@ const AttentionView = () => {
   const onHoverOut = useCallback(() => {
     setHoverItem(undefined);
   }, []);
-  const getCluster = (colors: string[]) => {
-    console.log(`linear-gradient(to right, ${colors.join(",")});`);
-    return `linear-gradient(to right, ${[...d3.schemeCategory10].join(",")});`;
-  };
 
   useEffect(() => {
     const dom = document.querySelector("#attention-view");

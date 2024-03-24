@@ -63,7 +63,7 @@ const LocalExploration = () => {
         <Canvas>
           <Suspense fallback={null}>
             <Model url={url} />
-            <OrbitControls autoRotate />
+            <OrbitControls />
             <Environment preset="sunset" />
           </Suspense>
         </Canvas>
