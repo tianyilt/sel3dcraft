@@ -7,13 +7,14 @@ import { Spin, message } from "antd";
 import React from "react";
 import { getPerspectiveImages } from "../../utils";
 
+const radiusFactor = 0.8;
 const width = 200;
 const height = width;
-const innerRadius = 30;
+const innerRadius = 30*radiusFactor;
 const margin = 15;
-const outerRadius = width / 2 - margin;
+const outerRadius = (width / 2 - margin) * radiusFactor;
 const imgWidth = innerRadius * 0.8;
-const pImgWidth = imgWidth * 0.7;
+const pImgWidth = imgWidth * 0.5;
 const color = d3.schemePaired;
 
 interface SatelliteChartProps {
@@ -28,6 +29,8 @@ interface SatelliteChartProps {
 
 const SatelliteChart = (props: SatelliteChartProps) => {
   const { node, x, y, transform, onMouseOver, onMouseOut, onClick } = props;
+  // 根据 transform.k 和 node.ThreeD_suitable_score 计算卫星图的缩放比例
+  const scale = transform.k * node.ThreeD_suitable_score * 0.5;
   const $nodeWrapper = useRef<SVGSVGElement>(null);
   const { hoverWord, selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
@@ -36,11 +39,12 @@ const SatelliteChart = (props: SatelliteChartProps) => {
     () => getPerspectiveImages(node.id),
     [node]
   );
-  const isUnsuitable = useMemo(() => node.ThreeD_suitable_score < 0.7, [node]);
+  const isUnsuitable = useMemo(() => node.ThreeD_suitable_score < 0.6, [node]);
 
   const isDisplay = useMemo(() => {
-    return transform.k < 0.8 ? "none" : "block";
+    // return transform.k < 0.9 ? "none" : "block";
     // return "none";
+    return "block";
   }, [transform]);
   // console.log(node, x, y, transform);
 
@@ -82,6 +86,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         maxWidth: "100%",
         font: "10px sans-serif",
       }}
+      
       // transform={`translate(${x + width / 2}, ${y + height / 2}) scale(${
       //   transform.k
       // })`}
@@ -112,7 +117,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
                   opacity={isUnsuitable ? 0.5 : 1}
                   stroke="white"
                   strokeWidth={1}
-                  fontSize={8}
+                  fontSize={4}
                   paintOrder="stroke"
                   transform={`translate(${d3.pointRadial(
                     angleScale(135),
@@ -138,6 +143,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
                 `}
               ></path>
               <text
+                fontSize={8}
                 fill="#D8D8D8"
                 transform={`translate(${d3.pointRadial(
                   angleScale(a),
@@ -183,9 +189,12 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         className="center-image"
         onMouseOver={() => onMouseOver(node)}
         onMouseOut={onMouseOut}
-        onClick={() =>
-          isUnsuitable ? message.info("不可生成3d模型") : onClick(node)
-        }
+        onClick={() => {
+          if (isUnsuitable) {
+            message.info("Not Recommended To Generate 3D Model!");
+          }
+          onClick(node);
+        }}
       >
         <defs>
           <mask id="circle-mask">

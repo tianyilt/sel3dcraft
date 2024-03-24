@@ -82,7 +82,7 @@ const ImageBrowser = () => {
       d3
         .scaleLinear()
         .domain(range.x)
-        .range([0, width * defaultK * transform.k])
+        .range([0, width * defaultK ])
         .nice()
     );
   }, [range.x, transform]);
@@ -92,7 +92,7 @@ const ImageBrowser = () => {
       d3
         .scaleLinear()
         .domain(range.y)
-        .range([0, height * defaultK * transform.k])
+        .range([0, height * defaultK ])
         .nice()
     );
   }, [range.y, transform]);
@@ -106,7 +106,13 @@ const ImageBrowser = () => {
     ])
     .on("zoom", (e) => {
       setTransform(e.transform);
-    });
+    })
+    // .on("start", (e) => {
+    //   // 设置缩放中心为鼠标位置
+    //   const [ x, y] = d3.pointer(e, $container.current);
+    //   zoom.translateTo(d3.select($container.current), x, y);
+    // })
+    ;
 
   useEffect(() => {
     //@ts-ignore

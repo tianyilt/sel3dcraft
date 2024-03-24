@@ -21,7 +21,7 @@ async function fetchUserState(userId: string): Promise<any> {
   return response.json();
 }
 
-async function initializeMockData(userId: string) {
+export async function initializeMockData(userId: string) {
   try {
       MOCK_DATA = await fetchUserState(userId);
       console.log(MOCK_DATA); // Just for confirmation
@@ -31,7 +31,7 @@ async function initializeMockData(userId: string) {
 }
 
 // Call the function to initialize MOCK_DATA with fetched data
-initializeMockData("tiger");
+// initializeMockData("tiger");
 
 
 

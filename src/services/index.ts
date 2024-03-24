@@ -1,7 +1,8 @@
 import axios from "axios";
 import { parameterData } from "../models/parameter";
 
-export const BASE_URL = "http://8.210.55.185:49267";
+// export const BASE_URL = "http://8.210.55.185:49267";
+export const BASE_URL = "http://192.168.1.124:49267";
 axios.defaults.baseURL = BASE_URL;
 // "http://127.0.0.1:4523/m1/4068839-0-default";
 
@@ -35,10 +36,10 @@ export const getUserState = async (
     axios
       .get(`/user_state/user/${user_id}/state`, {
         params: {
-          prompt: parameter.promptData,
-          negativePrompt: parameter.negativePromptData,
-          guidanceScale: parameter.guidanceScaleData.join(","),
-          numberOfGeneration: parameter.randomSeedData,
+          // prompt: parameter.promptData,
+          // negativePrompt: parameter.negativePromptData,
+          // guidanceScale: parameter.guidanceScaleData.join(","),
+          // numberOfGeneration: parameter.randomSeedData,
         },
       })
       .then((res) => {

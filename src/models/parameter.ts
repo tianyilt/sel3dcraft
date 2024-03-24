@@ -1,7 +1,7 @@
 import { USER_STATE_DEFAULT } from "../assets/mock/userState-default";
 import { ImageCandidatesData, getUserState, userStateData } from "../services";
 import { Dispatch, RootState } from "../store";
-import { getImageCandidates } from "../utils";
+import { getImageCandidates,initializeMockData  } from "../utils";
 
 export interface parameterData {
   promptData: string;
@@ -85,6 +85,8 @@ const parameter = {
       });
 
       const res = await getUserState(payload);
+          // 更新 MOCK_DATA
+    await initializeMockData("tiger");
       dispatch.parameter.updateState({
         ...payload,
         userState: res,
