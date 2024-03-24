@@ -51,7 +51,8 @@ const AttentionView = () => {
     [texts]
   );
 
-  const colorScale = d3.scaleOrdinal(d3.schemeCategory10);
+  // const colorScale = d3.scaleOrdinal(d3.schemeCategory10);
+  const colorScale = d3.scaleOrdinal(["purple"]);
 
   const onHover = useCallback((item: any) => {
     setHoverItem(item);
@@ -73,8 +74,7 @@ const AttentionView = () => {
         <div
           className={styles["legend"]}
           style={{
-            background:
-              "linear-gradient(to right, #1f77b4,#ff7f0e,#2ca02c,#d62728,#9467bd,#8c564b,#e377c2,#7f7f7f,#bcbd22,#17becf)",
+            background: "linear-gradient(to right, white, purple)",
           }}
         ></div>
         {ranges && (
@@ -135,10 +135,12 @@ const AttentionView = () => {
                   x2={width - imgWidth - 10}
                   y2={(y2(item[1]) ?? 0) + imgWidth * 0.5}
                   stroke={colorScale(item[2])}
-                  strokeWidth={lineWidth(item[2])}
+                  // stroke="blue"
+                  // strokeWidth={lineWidth(item[2])}
+                  strokeWidth={2}
                   opacity={
                     item[0] === hoverItem || item[1] === hoverItem || !hoverItem
-                      ? 1
+                      ? item[2]
                       : 0
                   }
                 ></line>
