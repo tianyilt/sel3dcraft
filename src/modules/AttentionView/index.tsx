@@ -137,11 +137,11 @@ const AttentionView = () => {
                   stroke={colorScale(item[2])}
                   // stroke="blue"
                   // strokeWidth={lineWidth(item[2])}
-                  strokeWidth={2}
+                  strokeWidth={4}
                   opacity={
-                    item[0] === hoverItem || item[1] === hoverItem || !hoverItem
+                    (item[0] === hoverItem || item[1] === hoverItem || !hoverItem
                       ? item[2]
-                      : 0
+                      : 0 ) * 0.7
                   }
                 ></line>
               ))}
