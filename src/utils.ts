@@ -6,7 +6,6 @@ import { INDICATES } from "./assets/mock/constant";
 import { BASE_URL } from "./services";
 let MOCK_DATA = tiger;
 
-const userId = "tiger"
 async function fetchUserState(userId: string): Promise<any> {
   const response = await fetch(`${BASE_URL}/user_state/user/${userId}/state`, {
       method: 'GET',
@@ -22,8 +21,7 @@ async function fetchUserState(userId: string): Promise<any> {
   return response.json();
 }
 
-// Function to initialize or update MOCK_DATA
-async function initializeMockData() {
+async function initializeMockData(userId: string) {
   try {
       MOCK_DATA = await fetchUserState(userId);
       console.log(MOCK_DATA); // Just for confirmation
@@ -33,8 +31,7 @@ async function initializeMockData() {
 }
 
 // Call the function to initialize MOCK_DATA with fetched data
-initializeMockData();
-
+initializeMockData("tiger");
 
 
 
