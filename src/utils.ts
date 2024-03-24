@@ -4,7 +4,41 @@ import * as palu from "./assets/mock/palu.json";
 import * as case2 from "./assets/mock/case2.json";
 import { INDICATES } from "./assets/mock/constant";
 import { BASE_URL } from "./services";
-const MOCK_DATA = tiger;
+let MOCK_DATA = tiger;
+
+const userId = "tiger"
+async function fetchUserState(userId: string): Promise<any> {
+  const response = await fetch(`${BASE_URL}/user_state/user/${userId}/state`, {
+      method: 'GET',
+      headers: {
+          'accept': 'application/json'
+      }
+  });
+
+  if (!response.ok) {
+      throw new Error('Network response was not ok');
+  }
+
+  return response.json();
+}
+
+// Function to initialize or update MOCK_DATA
+async function initializeMockData() {
+  try {
+      MOCK_DATA = await fetchUserState(userId);
+      console.log(MOCK_DATA); // Just for confirmation
+  } catch (error) {
+      console.error('Failed to fetch MOCK_DATA:', error);
+  }
+}
+
+// Call the function to initialize MOCK_DATA with fetched data
+initializeMockData();
+
+
+
+
+
 
 export const getImageCandidates = () => {
   const res = MOCK_DATA.image_candidates.map((item) => {
@@ -20,6 +54,9 @@ export const getImageCandidates = () => {
 
   return res;
 };
+
+
+
 
 export const getPerspectiveImages = (id: string | number) => {
   const target3d = MOCK_DATA.ThreeD_candidates.find(
