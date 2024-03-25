@@ -63,7 +63,7 @@ const LocalExploration = () => {
 
   return (
     <div className={styles["local-exploration-panel"]}>
-      <h2>Local Exploration</h2>
+      <h2>3D Viewer</h2>
       <div className={styles["result-3d"]}>
         <Canvas>
           <Suspense fallback={null}>
