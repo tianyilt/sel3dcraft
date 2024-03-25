@@ -32,14 +32,14 @@ export interface userStateData {
 
 export const getUserState = async (
   parameter: parameterData,
-  user_id = "VIS2024"
+  user_id = "VIS2024_0325"
 ): Promise<userStateData> => {
   return new Promise((resolve, reject) => {
     axios
       // .get(`/user_state/user/${user_id}/state`, {
       .get(`/user_state/user/state`, {
         params: {
-          user_id: "VIS2024",
+          user_id: "VIS2024_0325",
           prompt: parameter.promptData,
           negativePrompt: parameter.negativePromptData,
           numberOfGeneration: parameter.randomSeedData,
