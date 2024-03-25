@@ -36,7 +36,7 @@ const ParameterConfigration = () => {
     });
 
     GetUserState({
-      userId: userId,
+      user_id: userId,
       promptData: currentPrompt,
       negativePromptData: currentNegativePrompt,
       numberOfGeneration: currentRandomSeed,
