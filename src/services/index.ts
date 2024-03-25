@@ -2,7 +2,7 @@ import axios from "axios";
 import { parameterData } from "../models/parameter";
 
 export const BASE_URL = "http://8.210.55.185:49267";
-export const MOCK_URL = "http://127.0.0.1:4523/m1/4068839-0-default/";
+export const MOCK_URL = "http://127.0.0.1:4523/m1/4019107-0-default/";
 axios.defaults.baseURL = MOCK_URL;
 
 export interface ImageCandidatesData {
