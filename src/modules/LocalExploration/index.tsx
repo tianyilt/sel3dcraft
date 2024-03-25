@@ -2,7 +2,7 @@ import { Suspense, useEffect, useState, useRef, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import styles from "./index.module.scss";
-import { Canvas, useLoader } from "@react-three/fiber";
+import { Canvas, useLoader,useThree } from "@react-three/fiber";
 import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import * as THREE from "three";
@@ -11,12 +11,43 @@ import { Progress } from "antd";
 import * as d3 from "d3";
 import useDataProcess from "../../models/useDataProcess";
 
+
 const colors = d3.schemeTableau10;
 
 function Model({ url = "./2.glb" }) {
+  const { camera, gl } = useThree();
+
+
   try {
     const result = useLoader(GLTFLoader, url);
-    return <primitive object={result.scene} />;
+    const model = result.scene;
+
+    // 创建包围盒辅助对象
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+
+    // 根据包围盒调整相机
+    const perspectiveCamera = camera as THREE.PerspectiveCamera;
+    const maxSize = Math.max(size.x, size.y, size.z);
+    const fitHeightDistance = maxSize / (2 * Math.atan((Math.PI * perspectiveCamera.fov) / 360));
+    const fitWidthDistance = fitHeightDistance / perspectiveCamera.aspect;
+    const distance = 1.2 * Math.max(fitHeightDistance, fitWidthDistance);
+
+    const direction = center.clone().sub(camera.position).normalize().multiplyScalar(distance);
+    camera.position.copy(center).add(direction);
+
+    // 调整相机的 near 和 far 裁剪平面
+    perspectiveCamera.near = distance / 100;
+    perspectiveCamera.far = distance * 100;
+    perspectiveCamera.updateProjectionMatrix();
+
+    return <primitive object={model} />;
+
+
+
+
+
   } catch {
     console.error("fetch gbl file error");
   }
