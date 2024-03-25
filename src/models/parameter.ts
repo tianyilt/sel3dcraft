@@ -1,7 +1,12 @@
-import { USER_STATE_DEFAULT } from "../assets/mock/userState-default";
+import * as VIS2024 from "../assets/mock/VIS2024.json";
+import * as tiger from "../assets/mock/tiger.json";
+import * as palu from "../assets/mock/palu.json";
+import * as case2 from "../assets/mock/case2.json";
 import { ImageCandidatesData, getUserState, userStateData } from "../services";
 import { Dispatch, RootState } from "../store";
-import { getImageCandidates,initializeMockData  } from "../utils";
+// import { getImageCandidates, initializeMockData } from "../utils";
+
+const MOCK_DATA = tiger;
 
 export interface parameterData {
   promptData: string;
@@ -11,7 +16,7 @@ export interface parameterData {
 }
 
 export interface storeProps {
-  userState: userStateData;
+  mock_data: userStateData;
   image_candidates: any[];
   parameter: parameterData;
   isShowOverlay: boolean;
@@ -22,15 +27,9 @@ export interface storeProps {
 }
 
 const initialState: storeProps = {
-  userState: USER_STATE_DEFAULT,
-  image_candidates: getImageCandidates(),
-  // userState: {
-  //   interface_params: "",
-  //   current_prompt: "string",
-  //   prompt_candidates: [],
-  //   image_candidates: [],
-  //   ThreeD_candidates: [],
-  // },
+  mock_data: MOCK_DATA,
+  // image_candidates: getImageCandidates(MOCK_DATA),
+  image_candidates: [],
   parameter: {
     promptData: "",
     negativePromptData: "",
@@ -39,6 +38,7 @@ const initialState: storeProps = {
   },
   isShowOverlay: false,
   showCoordinate: true,
+  selectedImageId: "",
 };
 
 const parameter = {
@@ -84,14 +84,20 @@ const parameter = {
         ...payload,
       });
 
-      const res = await getUserState(payload);
-          // 更新 MOCK_DATA
-    await initializeMockData("tiger");
+      const res = await getUserState(payload, payload.promptData);
+      // 更新 MOCK_DATA
       dispatch.parameter.updateState({
-        ...payload,
-        userState: res,
+        mock_data: res,
         isShowOverlay: false,
+        selectedImageId: res.ThreeD_candidates[0].target_id,
       });
+
+      // await initializeMockData("tiger");
+      //   dispatch.parameter.updateState({
+      //     ...payload,
+      //     userState: res,
+      //     isShowOverlay: false,
+      //   });
     },
   }),
 };

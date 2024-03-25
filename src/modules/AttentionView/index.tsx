@@ -2,8 +2,8 @@ import { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import styles from "./index.module.scss";
-import { getAttentionData, getReasons } from "../../utils";
 import * as d3 from "d3";
+import useDataProcess from "../../models/useDataProcess";
 
 const DefaultWidth = 200;
 const height = 400;
@@ -12,7 +12,7 @@ const textWidth = 100;
 const colorLegend = `linear-gradient(to right, ${[...d3.schemeCategory10].join(
   ","
 )});`;
-console.log(colorLegend);
+
 const AttentionView = () => {
   const $container = useRef<any>(null);
   const [width, setWidth] = useState<number>(DefaultWidth);
@@ -20,7 +20,9 @@ const AttentionView = () => {
   const { selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
   });
-  const { texts, imgs, ranges, data } = getAttentionData(selectedImageId);
+  const dataUtil = useDataProcess();
+  const { texts, imgs, ranges, data } =
+    dataUtil.getAttentionData(selectedImageId);
   // const texts = attentionData?.texts;
   // const { texts, imgs, ranges, data } = attentionData;
 
@@ -139,9 +141,11 @@ const AttentionView = () => {
                   // strokeWidth={lineWidth(item[2])}
                   strokeWidth={4}
                   opacity={
-                    (item[0] === hoverItem || item[1] === hoverItem || !hoverItem
+                    (item[0] === hoverItem ||
+                    item[1] === hoverItem ||
+                    !hoverItem
                       ? item[2]
-                      : 0 ) * 0.7
+                      : 0) * 0.7
                   }
                 ></line>
               ))}

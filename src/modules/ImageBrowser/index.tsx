@@ -9,6 +9,7 @@ import { Spin } from "antd";
 import SatelliteChart from "./SatelliteChart";
 import cx from "classnames";
 import { Image } from "antd";
+import useDataProcess from "../../models/useDataProcess";
 
 const DefaultWidth = 800;
 const DefaultHeight = 800;
@@ -17,19 +18,15 @@ const DEFAULT = d3.zoomIdentity.translate(0, 0).scale(1);
 
 const ImageBrowser = () => {
   const $container = useRef<any>(null);
-  const $images = useRef<SVGSVGElement>(null);
   const { updateState } = useDispatch<Dispatch>().parameter;
-  const {
-    userState,
-    isShowOverlay,
-    image_candidates,
-    hoverWord,
-    selectedImageId,
-  } = useSelector((state: RootState) => {
+  const { isShowOverlay } = useSelector((state: RootState) => {
     return state.parameter;
   });
-  // const { image_candidates } = userState;
-  // console.log(hoverWord);
+  const dataUtil = useDataProcess();
+  const image_candidates = useMemo(
+    () => dataUtil.getImageCandidates(),
+    [dataUtil]
+  );
 
   const [transform, setTransform] = useState<any>(DEFAULT);
   const [width, setWidth] = useState<number>(DefaultWidth);
@@ -82,7 +79,7 @@ const ImageBrowser = () => {
       d3
         .scaleLinear()
         .domain(range.x)
-        .range([0, width * defaultK ])
+        .range([0, width * defaultK])
         .nice()
     );
   }, [range.x, transform]);
@@ -92,7 +89,7 @@ const ImageBrowser = () => {
       d3
         .scaleLinear()
         .domain(range.y)
-        .range([0, height * defaultK ])
+        .range([0, height * defaultK])
         .nice()
     );
   }, [range.y, transform]);
@@ -106,14 +103,12 @@ const ImageBrowser = () => {
     ])
     .on("zoom", (e) => {
       setTransform(e.transform);
-    })
-    // .on("start", (e) => {
-    //   // 设置缩放中心为鼠标位置
-    //   const [ x, y] = d3.pointer(e, $container.current);
-    //   zoom.translateTo(d3.select($container.current), x, y);
-    // })
-    ;
-
+    });
+  // .on("start", (e) => {
+  //   // 设置缩放中心为鼠标位置
+  //   const [ x, y] = d3.pointer(e, $container.current);
+  //   zoom.translateTo(d3.select($container.current), x, y);
+  // })
   useEffect(() => {
     //@ts-ignore
     let svg = d3.select($container.current);

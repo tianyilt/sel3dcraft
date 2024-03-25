@@ -1,10 +1,10 @@
 import styles from "./index.module.scss";
 import * as d3 from "d3";
 import d3Cloud from "d3-cloud";
-import { getKeyWordData, getKeyWordIndicates } from "../../utils";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Dispatch, RootState } from "../../store";
+import useDataProcess from "../../models/useDataProcess";
 const width = 500;
 const height = 700;
 const sizeArr = [] as any[];
@@ -17,10 +17,11 @@ const TILE = {
 
 const TextExploration = () => {
   const { appendPrompt, updateState } = useDispatch<Dispatch>().parameter;
-
   const $container = useRef<SVGSVGElement>(null);
-  const indicates = getKeyWordIndicates();
-  const wordCloudData = getKeyWordData();
+
+  const dataUtil = useDataProcess();
+  const indicates = dataUtil.getKeyWordIndicates();
+  const wordCloudData = dataUtil.getKeyWordData();
   // console.log("wordCloudData===", wordCloudData);
 
   const onWordMouseOver = useCallback((word: any) => {

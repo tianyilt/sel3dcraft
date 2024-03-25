@@ -5,12 +5,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import { Spin, message } from "antd";
 import React from "react";
-import { getPerspectiveImages } from "../../utils";
+import useDataProcess from "../../models/useDataProcess";
 
 const radiusFactor = 0.8;
 const width = 200;
 const height = width;
-const innerRadius = 30*radiusFactor;
+const innerRadius = 30 * radiusFactor;
 const margin = 15;
 const outerRadius = (width / 2 - margin) * radiusFactor;
 const imgWidth = innerRadius * 0.8;
@@ -35,9 +35,10 @@ const SatelliteChart = (props: SatelliteChartProps) => {
   const { hoverWord, selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
   });
+  const dataUtil = useDataProcess();
   const { perspectiveImages, maxRadius, minRadius } = useMemo(
-    () => getPerspectiveImages(node.id),
-    [node]
+    () => dataUtil.getPerspectiveImages(node.id),
+    [node, dataUtil]
   );
   const isUnsuitable = useMemo(() => node.ThreeD_suitable_score < 0.6, [node]);
 
@@ -86,7 +87,6 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         maxWidth: "100%",
         font: "10px sans-serif",
       }}
-      
       // transform={`translate(${x + width / 2}, ${y + height / 2}) scale(${
       //   transform.k
       // })`}

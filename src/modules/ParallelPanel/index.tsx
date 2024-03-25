@@ -3,9 +3,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import styles from "./index.module.scss";
 import ReactECharts from "echarts-for-react";
-import { getParallelData, getPerspectiveImages, schema } from "../../utils";
+import { schema } from "../../utils";
 import { Image } from "antd";
 import * as d3 from "d3";
+import useDataProcess from "../../models/useDataProcess";
 
 const colors = d3.schemeTableau10;
 const ParallelPanel = () => {
@@ -13,8 +14,11 @@ const ParallelPanel = () => {
     return state.parameter;
   });
 
-  const { perspectiveImages } = getPerspectiveImages(selectedImageId ?? 0);
-  const data = getParallelData(selectedImageId);
+  const dataUtil = useDataProcess();
+  const { perspectiveImages } = dataUtil.getPerspectiveImages(
+    selectedImageId ?? 0
+  );
+  const data = dataUtil.getParallelData(selectedImageId);
 
   const option = useMemo(() => {
     return {
@@ -74,7 +78,7 @@ const ParallelPanel = () => {
     <div className={styles["parallel-panel"]}>
       <div className={styles["result-details"]}>
         <div className={styles["legend"]}>
-          {perspectiveImages.map((item, index) => {
+          {perspectiveImages.map((item: any, index: number) => {
             return (
               <div className={styles["legend-item"]} key={index}>
                 <Image src={item.image_abnormal} width={80} />
@@ -88,7 +92,7 @@ const ParallelPanel = () => {
         </div>
         <div className={styles["abnormal-legend"]}>
           {/* <h4 style={{ marginRight: 4 }}>Abnormal: </h4> */}
-          {perspectiveImages.map((item, index) => {
+          {perspectiveImages.map((item: any, index: number) => {
             return <Image src={item.image} width={40} key={index} />;
           })}
         </div>

@@ -2,28 +2,33 @@ import { Suspense, useEffect, useState, useRef, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import styles from "./index.module.scss";
-import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import { Canvas, useLoader } from "@react-three/fiber";
 import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+import { GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import * as THREE from "three";
 import ReactECharts from "echarts-for-react";
 import { Progress } from "antd";
 import * as d3 from "d3";
-import { getMesh } from "../../utils";
+import useDataProcess from "../../models/useDataProcess";
 
 const colors = d3.schemeTableau10;
 
 function Model({ url = "./2.glb" }) {
-  const result = useLoader(GLTFLoader, url);
-  return <primitive object={result.scene} />;
+  try {
+    const result = useLoader(GLTFLoader, url);
+    return <primitive object={result.scene} />;
+  } catch {
+    console.error("fetch gbl file error");
+  }
+  return null;
 }
 
 const LocalExploration = () => {
   const { selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
   });
-
-  const url = getMesh(selectedImageId);
+  const dataUtil = useDataProcess();
+  const url = dataUtil.getMesh(selectedImageId);
   // const url = undefined;
   const option = useMemo(() => {
     return {

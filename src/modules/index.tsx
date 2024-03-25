@@ -11,19 +11,6 @@ import AttentionView from "./AttentionView";
 const MainInterface = () => {
   return (
     <div className={styles["page"]}>
-      {/* <div className={styles["header"]}>
-        <div className={styles["main-header"]}>PROMPT MAGICIAN</div>
-        <div className={styles["header-content"]}>
-          <div className={styles["header-content-text"]}>
-            Interactive Prompt Engineering for Text-to-image Generation
-          </div>
-
-          <div className={styles["header-divider"]}></div>
-          <div className={styles["header-content-icon"]}>
-            <UserOutlined />
-          </div>
-        </div>
-      </div> */}
       <div className={styles["left-side"]}>
         <section className={styles["model-input"]}>
           <ParameterConfigration />
@@ -36,11 +23,6 @@ const MainInterface = () => {
       <div className={styles["center"]}>
         <div className={styles["header"]}>
           <h2>Image Browser</h2>
-          {/* <Switch
-            checkedChildren="coordinate"
-            unCheckedChildren="coordinate"
-            defaultChecked
-          /> */}
         </div>
 
         <div className={styles["wrapper"]}>

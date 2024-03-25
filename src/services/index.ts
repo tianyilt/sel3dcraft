@@ -26,6 +26,7 @@ export interface userStateData {
   prompt_candidates: PromptCandidatesData[] | any[]; // 词云
   image_candidates: ImageCandidatesData[] | any[]; // Image Browser
   ThreeD_candidates: any[]; // bottom
+  keyword_scores: any[];
 }
 
 export const getUserState = async (
