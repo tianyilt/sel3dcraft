@@ -1,14 +1,28 @@
-import { Suspense, useEffect, useState, useRef, useMemo } from "react";
+import { useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import styles from "./index.module.scss";
 import ReactECharts from "echarts-for-react";
-import { schema } from "../../utils";
 import { Image } from "antd";
 import * as d3 from "d3";
 import useDataProcess from "../../models/useDataProcess";
 
+const schema = [
+  { name: "text_image_alignment", index: 2, text: "T-I Alignment" },
+  { name: "threeD_plausibility", index: 3, text: "3D Plausibility" },
+  {
+    name: "texture_geometry_coherency",
+    index: 4,
+    text: "T-G Coherency",
+  },
+  { name: "low_level_texture", index: 5, text: "Low-Level Texture" },
+  { name: "clip_similarity", index: 0, text: "clip_similarity" },
+  { name: "clip_I", index: 1, text: "clip_I" },
+  { name: "color", index: 6, text: "color" },
+  { name: "light", index: 7, text: "light" },
+];
 const colors = d3.schemeTableau10;
+
 const ParallelPanel = () => {
   const { selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
