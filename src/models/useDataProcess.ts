@@ -64,13 +64,14 @@ const useDataProcess = () => {
 
       const lowers =
         target3d?.image_id.views
+          .slice(0)
           .sort(
-            (a: any, b: any) => a.threeD_plausibility < b.threeD_plausibility
+            (a: any, b: any) => a.threeD_plausibility - b.threeD_plausibility
           )
           ?.slice(0, 3)
           .map((item: any) => item.view_id) ?? [];
 
-      //   console.log("getPerspectiveImages===", res, lowers);
+      // console.log("getPerspectiveImages===", id, lowers);
       return {
         perspectiveImages: res ?? [],
         maxRadius,
