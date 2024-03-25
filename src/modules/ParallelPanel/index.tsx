@@ -8,15 +8,15 @@ import * as d3 from "d3";
 import useDataProcess from "../../models/useDataProcess";
 
 const schema = [
-  { name: "text_image_alignment", index: 2, text: "T-I Alignment" },
-  { name: "threeD_plausibility", index: 3, text: "3D Plausibility" },
+  { name: "text_image_alignment", index: 2, text: "T-I AI" },
+  { name: "threeD_plausibility", index: 3, text: "3D Pl" },
   {
     name: "texture_geometry_coherency",
     index: 4,
-    text: "T-G Coherency",
+    text: "T-G Co",
   },
-  { name: "low_level_texture", index: 5, text: "Low-Level Texture" },
-  { name: "clip_similarity", index: 0, text: "clip_similarity" },
+  { name: "low_level_texture", index: 5, text: "L-L Te" },
+  { name: "clip_similarity", index: 0, text: "clip_sim" },
   { name: "clip_I", index: 1, text: "clip_I" },
   { name: "color", index: 6, text: "color" },
   { name: "light", index: 7, text: "light" },
@@ -44,7 +44,7 @@ const ParallelPanel = () => {
         max: 1,
       })),
       parallel: {
-        left: 10,
+        left: 20,
         right: 30,
         bottom: 10,
         top: 20,
@@ -53,8 +53,9 @@ const ParallelPanel = () => {
           nameLocation: "end",
           nameGap: 10,
           nameTextStyle: {
-            color: "#000",
-            fontSize: 10,
+            color: "#C0C0C0",
+            fontSize: 12,
+            fontWeight: 700,
           },
           axisLine: {
             lineStyle: {
