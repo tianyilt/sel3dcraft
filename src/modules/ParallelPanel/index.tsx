@@ -15,9 +15,10 @@ const ParallelPanel = () => {
   });
 
   const dataUtil = useDataProcess();
-  const { perspectiveImages } = dataUtil.getPerspectiveImages(
+  const { perspectiveImages, lowers } = dataUtil.getPerspectiveImages(
     selectedImageId ?? 0
   );
+
   const data = dataUtil.getParallelData(selectedImageId);
 
   const option = useMemo(() => {
@@ -81,7 +82,16 @@ const ParallelPanel = () => {
           {perspectiveImages.map((item: any, index: number) => {
             return (
               <div className={styles["legend-item"]} key={index}>
-                <Image src={item.image_abnormal} width={80} />
+                <Image
+                  src={item.image_abnormal}
+                  width={80}
+                  style={{
+                    border:
+                      lowers.findIndex((l: any) => l === item.view_id) !== -1
+                        ? "2px solid red"
+                        : "none",
+                  }}
+                />
                 <div
                   className={styles["dot"]}
                   style={{ backgroundColor: colors[index] }}

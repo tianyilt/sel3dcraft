@@ -39,12 +39,6 @@ const TextExploration = () => {
     d3.schemeTableau10
   );
 
-  console.log(
-    "=========",
-
-    indicates.children.map((d) => d.name)
-  );
-
   const scaleFactors = [1, 1, 1, 1, 1, 1, 1, 1];
 
   const initWordCloud = useCallback((leaf: any) => {

@@ -52,6 +52,7 @@ const useDataProcess = () => {
                 target3d?.image_id.folder_path.split(".")[1]
               }/render_512/${item.view_id}`;
         return {
+          view_id: item.view_id,
           image: `${path}.png`,
           image_abnormal: `${path}_abnormal.png`,
           angle: item.view_id * 15,
@@ -61,11 +62,20 @@ const useDataProcess = () => {
         };
       });
 
-      // console.log("getPerspectiveImages===", res, minRadius, maxRadius);
+      const lowers =
+        target3d?.image_id.views
+          .sort(
+            (a: any, b: any) => a.threeD_plausibility < b.threeD_plausibility
+          )
+          ?.slice(0, 3)
+          .map((item: any) => item.view_id) ?? [];
+
+      //   console.log("getPerspectiveImages===", res, lowers);
       return {
         perspectiveImages: res ?? [],
         maxRadius,
         minRadius,
+        lowers,
       };
     },
     [mock_data]
@@ -155,7 +165,7 @@ const useDataProcess = () => {
       (item) => item.target_id === id
     );
     const data =
-      target3d?.image_id.prompt_view_score.map((item: any) => [
+      target3d?.image_id?.prompt_view_score?.map((item: any) => [
         item[0],
         `${BASE_URL}${item[1]}`,
         item[2],
