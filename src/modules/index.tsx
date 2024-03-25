@@ -22,7 +22,12 @@ const MainInterface = () => {
 
       <div className={styles["center"]}>
         <div className={styles["header"]}>
-          <h2>Image Browser</h2>
+          <h2>Single Image Browser</h2>
+          {/* <Switch
+            checkedChildren="coordinate"
+            unCheckedChildren="coordinate"
+            defaultChecked
+          /> */}
         </div>
 
         <div className={styles["wrapper"]}>
