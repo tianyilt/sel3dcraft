@@ -53,7 +53,7 @@ const ParallelPanel = () => {
           nameLocation: "end",
           nameGap: 10,
           nameTextStyle: {
-            color: "#D3D6DF",
+            color: "#000",
             fontSize: 10,
           },
           axisLine: {
