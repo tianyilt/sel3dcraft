@@ -23,29 +23,29 @@ const ParameterConfigration = () => {
   const [currentRandomSeed, setCurrentRandomSeed] = useState<number>(10);
 
   const generateClick = () => {
-    if (currentPrompt === "") {
-      error();
-    } else {
-      // updateImageBrowserState({ isShowOverlay: true, selectedImageId: [] });
-      // updateParameterState({
-      //   promptData: currentPrompt,
-      //   negativePromptData: currentNegativePrompt,
-      //   guidanceScaleData: currentGuidanceScale,
-      //   randomSeedData: currentRandomSeed,
-      // });
+    // if (currentPrompt === "") {
+    //   error();
+    // } else {
+    // updateImageBrowserState({ isShowOverlay: true, selectedImageId: [] });
+    // updateParameterState({
+    //   promptData: currentPrompt,
+    //   negativePromptData: currentNegativePrompt,
+    //   guidanceScaleData: currentGuidanceScale,
+    //   randomSeedData: currentRandomSeed,
+    // });
 
-      updateState({
-        isShowOverlay: true,
-      });
+    updateState({
+      isShowOverlay: true,
+    });
 
-      GetUserState({
-        promptData: currentPrompt,
-        negativePromptData: currentNegativePrompt,
-        guidanceScaleData: currentGuidanceScale,
-        randomSeedData: currentRandomSeed,
-      });
-    }
+    GetUserState({
+      promptData: currentPrompt,
+      negativePromptData: currentNegativePrompt,
+      guidanceScaleData: currentGuidanceScale,
+      randomSeedData: currentRandomSeed,
+    });
   };
+  // };
 
   const error = () => {
     Modal.error({
