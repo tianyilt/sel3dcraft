@@ -13,6 +13,7 @@ export const App = function () {
       <MainInterface />
       {/* <Router>
         <Routes>
+          <Route path="/user/:userId" component={UserProfile} />
           <Route index element={<Navigate to="/index" />} />
           <Route path="/index" element={<MainInterface />} />
         </Routes>
