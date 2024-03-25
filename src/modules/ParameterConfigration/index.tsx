@@ -10,16 +10,13 @@ const ParameterConfigration = () => {
   const { parameter } = useSelector((state: RootState) => {
     return state.parameter;
   });
-  const { negativePromptData, promptData, guidanceScaleData, randomSeedData } =
-    parameter;
+  const { negativePromptData, promptData, numberOfGeneration } = parameter;
   const { GetUserState, updateState } = useDispatch<Dispatch>().parameter;
   // const { updateImageBrowserState } = useDispatch<Dispatch>().imageBrowser;
+  const [userId, setUserId] = useState<string>("");
   const [currentPrompt, setCurrentPrompt] = useState<string>("");
   const [currentNegativePrompt, setCurrentNegativePrompt] =
     useState<string>("");
-  const [currentGuidanceScale, setCurrentGuidanceScale] = useState<
-    [number, number]
-  >([0, 0]);
   const [currentRandomSeed, setCurrentRandomSeed] = useState<number>(10);
 
   const generateClick = () => {
@@ -39,10 +36,10 @@ const ParameterConfigration = () => {
     });
 
     GetUserState({
+      userId: userId,
       promptData: currentPrompt,
       negativePromptData: currentNegativePrompt,
-      guidanceScaleData: currentGuidanceScale,
-      randomSeedData: currentRandomSeed,
+      numberOfGeneration: currentRandomSeed,
     });
   };
   // };
@@ -57,9 +54,8 @@ const ParameterConfigration = () => {
   useEffect(() => {
     setCurrentPrompt(promptData);
     setCurrentNegativePrompt(negativePromptData);
-    setCurrentGuidanceScale(guidanceScaleData);
-    setCurrentRandomSeed(randomSeedData);
-  }, [promptData, guidanceScaleData, randomSeedData, negativePromptData]);
+    setCurrentRandomSeed(numberOfGeneration);
+  }, [promptData, numberOfGeneration, negativePromptData]);
 
   const promptOnChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setCurrentPrompt(e.target.value);
@@ -67,16 +63,20 @@ const ParameterConfigration = () => {
   const negativePromptOnChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setCurrentNegativePrompt(e.target.value);
   };
-  const sliderOnChange = (value: [number, number]) => {
-    setCurrentGuidanceScale(value);
-  };
   const randomSeedOnChange = (e: ChangeEvent<HTMLInputElement>) => {
     setCurrentRandomSeed(Number(e.target.value));
+  };
+  const userIdOnChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setUserId(e.target.value);
   };
 
   return (
     <div className={styles["parameter-configration-panel"]}>
       <h2>Model Input</h2>
+      <div className={styles["random-seed-title"]}>
+        <h4>User Id</h4>
+        <Input value={userId} onChange={userIdOnChange} />
+      </div>
       <div className={styles["prompt"]}>
         <h4>Prompt</h4>
         <TextArea

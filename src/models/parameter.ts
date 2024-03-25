@@ -8,10 +8,10 @@ import { Dispatch, RootState } from "../store";
 const MOCK_DATA = tiger;
 
 export interface parameterData {
+  userId: string;
   promptData: string;
   negativePromptData: string;
-  guidanceScaleData: [number, number];
-  randomSeedData: number;
+  numberOfGeneration: number;
 }
 
 export interface storeProps {
@@ -29,10 +29,10 @@ const initialState: storeProps = {
   mock_data: MOCK_DATA,
   image_candidates: [],
   parameter: {
+    userId: "",
     promptData: "",
     negativePromptData: "",
-    guidanceScaleData: [0, 50],
-    randomSeedData: 0,
+    numberOfGeneration: 0,
   },
   isShowOverlay: false,
   showCoordinate: true,

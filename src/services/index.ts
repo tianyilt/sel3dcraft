@@ -37,9 +37,7 @@ export const getUserState = async (
       // .get(`/user_state/user/${user_id}/state`, {
       .get(`/user_state/user/state`, {
         params: {
-          prompt: parameter.promptData,
-          negativePrompt: parameter.negativePromptData,
-          numberOfGeneration: parameter.randomSeedData,
+          ...parameter,
         },
       })
       .then((res) => {
