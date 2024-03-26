@@ -15,7 +15,6 @@ export interface parameterData {
 }
 
 export interface storeProps {
-  mock_data: userStateData;
   image_candidates: any[];
   parameter: parameterData;
   isShowOverlay: boolean;
@@ -26,7 +25,6 @@ export interface storeProps {
 }
 
 const initialState: storeProps = {
-  mock_data: MOCK_DATA,
   image_candidates: [],
   parameter: {
     user_id: "",
@@ -73,32 +71,7 @@ const parameter = {
 
   // handle state changes with impure functions.
   // use async/await for async actions
-  effects: (dispatch: Dispatch) => ({
-    async GetUserState(
-      payload: parameterData,
-      state: RootState
-    ): Promise<void> {
-      dispatch.parameter.updateParameterState({
-        ...payload,
-      });
-
-      const res = await getUserState(payload, payload.promptData);
-      console.log("getUserState", res);
-      // 更新 MOCK_DATA
-      dispatch.parameter.updateState({
-        mock_data: res,
-        isShowOverlay: false,
-        selectedImageId: res.ThreeD_candidates[0].target_id,
-      });
-
-      // await initializeMockData("tiger");
-      //   dispatch.parameter.updateState({
-      //     ...payload,
-      //     userState: res,
-      //     isShowOverlay: false,
-      //   });
-    },
-  }),
+  effects: (dispatch: Dispatch) => ({}),
 };
 
 export default parameter;

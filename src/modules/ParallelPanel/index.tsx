@@ -100,6 +100,7 @@ const ParallelPanel = () => {
                 <Image
                   src={item.image_abnormal}
                   width={80}
+                  height={80}
                   style={{
                     border:
                       lowers.findIndex((l: any) => l === item.view_id) !== -1

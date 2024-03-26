@@ -1,10 +1,17 @@
 import styles from "./index.module.scss";
 import * as d3 from "d3";
 import d3Cloud from "d3-cloud";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Dispatch, RootState } from "../../store";
 import useDataProcess from "../../models/useDataProcess";
+import { INDICATES } from "../../assets/mock/constant";
 const width = 500;
 const height = 700;
 const sizeArr = [] as any[];
@@ -16,17 +23,17 @@ const TILE = {
 };
 
 const TextExploration = () => {
-  const { appendPrompt, updateState } = useDispatch<Dispatch>().parameter;
+  const { updateState } = useDispatch<Dispatch>().parameter;
   const $container = useRef<SVGSVGElement>(null);
 
   const dataUtil = useDataProcess();
-  const indicates = dataUtil.getKeyWordIndicates();
-  const wordCloudData = dataUtil.getKeyWordData();
+  const indicates = INDICATES;
+  const wordCloudData = useMemo(() => dataUtil.getKeyWordData(), [dataUtil]);
   // console.log("wordCloudData===", wordCloudData);
 
   const onWordMouseOver = useCallback((word: any) => {
     updateState({ hoverWord: word });
-    console.log(`onWordMouseOver: ${word}`);
+    // console.log(`onWordMouseOver: ${word}`);
   }, []);
 
   const onWordMouseOut = useCallback(() => {

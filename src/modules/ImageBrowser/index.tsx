@@ -3,17 +3,13 @@ import styles from "./index.module.scss";
 import * as d3 from "d3";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../../store";
-import { Checkbox, Rate } from "antd";
-import type { CheckboxChangeEvent } from "antd/es/checkbox";
 import { Spin } from "antd";
 import SatelliteChart from "./SatelliteChart";
-import cx from "classnames";
 import { Image } from "antd";
 import useDataProcess from "../../models/useDataProcess";
 
-const DefaultWidth = 800;
-const DefaultHeight = 800;
-const defaultK = 1.5;
+const DefaultWidth = 1200;
+const DefaultHeight = 1200;
 const DEFAULT = d3.zoomIdentity.translate(0, 0).scale(1);
 
 const ImageBrowser = () => {
@@ -50,7 +46,7 @@ const ImageBrowser = () => {
   }, []);
 
   const onClick = useCallback((node: any) => {
-    console.log("onclick", node);
+    console.log("onclick", node.id);
 
     updateState({ selectedImageId: node.id });
   }, []);
@@ -76,21 +72,13 @@ const ImageBrowser = () => {
 
   const xScale = useMemo(() => {
     return transform.rescaleX(
-      d3
-        .scaleLinear()
-        .domain(range.x)
-        .range([0, width * defaultK])
-        .nice()
+      d3.scaleLinear().domain(range.x).range([0, width]).nice()
     );
   }, [range.x, transform]);
 
   const yScale = useMemo(() => {
     return transform.rescaleY(
-      d3
-        .scaleLinear()
-        .domain(range.y)
-        .range([0, height * defaultK])
-        .nice()
+      d3.scaleLinear().domain(range.y).range([0, height]).nice()
     );
   }, [range.y, transform]);
 
@@ -171,12 +159,6 @@ const ImageBrowser = () => {
           </div>
         )}
       </div>
-      {/* <SatelliteChart
-        node={image_candidates[0]}
-        x={xScale(image_candidates[0].x)}
-        y={yScale(image_candidates[0].y)}
-        transform={transform}
-      /> */}
       <svg
         width={width}
         height={height}
@@ -188,10 +170,7 @@ const ImageBrowser = () => {
           outline: "none",
         }}
         ref={$container}
-        // tabIndex={0}
-        // viewBox={`0,0, ${width}, ${height}`}
       >
-        {/* <g className="images" ref={$images}> */}
         {image_candidates.slice(0, 100).map((node, index) => {
           return (
             <SatelliteChart
@@ -206,7 +185,6 @@ const ImageBrowser = () => {
             />
           );
         })}
-        {/* </g> */}
       </svg>
     </div>
   );

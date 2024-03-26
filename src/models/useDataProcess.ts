@@ -1,13 +1,14 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch, RootState } from "../store";
-import { INDICATES } from "../assets/mock/constant";
 import { BASE_URL, userStateData } from "../services";
 import { useCallback } from "react";
+import React from "react";
 
 const useDataProcess = () => {
   const { mock_data } = useSelector((state: RootState) => {
-    return state.parameter;
+    return state.mock;
   });
+  // console.log("mock_data===");
 
   const getImageCandidates = useCallback(() => {
     const res = mock_data.image_candidates.map((item) => {
@@ -82,11 +83,7 @@ const useDataProcess = () => {
     [mock_data]
   );
 
-  const getKeyWordIndicates = () => {
-    return INDICATES;
-  };
-
-  const getKeyWordData = () => {
+  const getKeyWordData = useCallback(() => {
     const origin = mock_data.keyword_scores;
     const res = [];
     for (let i = 0; i < origin[0].value.length; i++) {
@@ -99,53 +96,60 @@ const useDataProcess = () => {
       tmp.sort((a, b) => a.value - b.value);
       res.push(tmp);
     }
+
     return res;
-  };
+  }, [mock_data]);
 
-  const getParallelData = (id?: string | number) => {
-    // if (!id) return;
-    const target3d = mock_data.ThreeD_candidates.find(
-      (item) => item.target_id === id
-    );
-    const res = target3d?.image_id.views.map((item: any) => {
-      return [
-        Number(item.text_image_alignment?.toPrecision(2)),
-        Number(item.threeD_plausibility?.toPrecision(2)),
-        Number(item.texture_geometry_coherency?.toPrecision(2)),
-        Number(item.low_level_texture?.toPrecision(2)),
-        Number(item.clip_similarity?.toPrecision(2)),
-        Number(item.clip_I?.toPrecision(2)),
-        Number(item.color?.toPrecision(2)),
-        Number(item.light?.toPrecision(2)),
-      ];
-    });
+  const getParallelData = useCallback(
+    (id?: string | number) => {
+      // if (!id) return;
+      const target3d = mock_data.ThreeD_candidates.find(
+        (item) => item.target_id === id
+      );
+      const res = target3d?.image_id.views.map((item: any) => {
+        return [
+          Number(item.text_image_alignment?.toPrecision(2)),
+          Number(item.threeD_plausibility?.toPrecision(2)),
+          Number(item.texture_geometry_coherency?.toPrecision(2)),
+          Number(item.low_level_texture?.toPrecision(2)),
+          Number(item.clip_similarity?.toPrecision(2)),
+          Number(item.clip_I?.toPrecision(2)),
+          Number(item.color?.toPrecision(2)),
+          Number(item.light?.toPrecision(2)),
+        ];
+      });
 
-    console.log("getParallelData===", res);
-    return res;
-  };
+      // console.log("getParallelData===", res);
+      return res;
+    },
+    [mock_data]
+  );
 
-  const getMesh = (id?: string | number) => {
-    if (!id) return;
+  const getMesh = useCallback(
+    (id?: string | number) => {
+      if (!id) return;
 
-    const target3d = mock_data.ThreeD_candidates.find(
-      (item) => item.target_id === id
-    );
-    console.log("getMesh===", target3d?.mesh_path);
-    if (target3d) {
-      let resPath = `${BASE_URL}${target3d.mesh_path}`;
-      // 检查路径中是否包含特定字符串，并移除它
-      const removePath = "/data/threestudio/pp_server";
-      if (target3d.mesh_path?.includes(removePath)) {
-        // 直接替换掉需要删除的部分为空字符串，从而移除它
-        resPath = `${BASE_URL}${target3d.mesh_path.replace(removePath, "")}`;
-        console.log("generate", resPath);
+      const target3d = mock_data.ThreeD_candidates.find(
+        (item) => item.target_id === id
+      );
+      // console.log("getMesh===", target3d?.mesh_path);
+      if (target3d) {
+        let resPath = `${BASE_URL}${target3d.mesh_path}`;
+        // 检查路径中是否包含特定字符串，并移除它
+        const removePath = "/data/threestudio/pp_server";
+        if (target3d.mesh_path?.includes(removePath)) {
+          // 直接替换掉需要删除的部分为空字符串，从而移除它
+          resPath = `${BASE_URL}${target3d.mesh_path.replace(removePath, "")}`;
+          console.log("generate", resPath);
+          return resPath;
+        }
+        resPath = `${BASE_URL}${target3d.mesh_path?.replace("./", "/")}`;
+        // console.log("retrievag i t zl", resPath);
         return resPath;
       }
-      resPath = `${BASE_URL}${target3d.mesh_path?.replace("./", "/")}`;
-      console.log("retrieval", resPath);
-      return resPath;
-    }
-  };
+    },
+    [mock_data]
+  );
 
   const getReasons = useCallback(
     (id?: string | number): any => {
@@ -168,7 +172,9 @@ const useDataProcess = () => {
     const data =
       target3d?.image_id?.prompt_view_score?.map((item: any) => [
         item[0],
-        item[1].startsWith('/data/threestudio/pp_server') ? `${BASE_URL}${item[1].replace('/data/threestudio/pp_server', '')}` : `${BASE_URL}${item[1]}`,
+        item[1].startsWith("/data/threestudio/pp_server")
+          ? `${BASE_URL}${item[1].replace("/data/threestudio/pp_server", "")}`
+          : `${BASE_URL}${item[1]}`,
         item[2],
       ]) ?? [];
 
@@ -196,7 +202,6 @@ const useDataProcess = () => {
     getMesh,
     getParallelData,
     getKeyWordData,
-    getKeyWordIndicates,
     getImageCandidates,
     getPerspectiveImages,
   };

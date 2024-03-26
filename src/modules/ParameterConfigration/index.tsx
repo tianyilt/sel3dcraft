@@ -11,43 +11,21 @@ const ParameterConfigration = () => {
     return state.parameter;
   });
   const { negativePromptData, promptData, numberOfGeneration } = parameter;
-  const { GetUserState, updateState } = useDispatch<Dispatch>().parameter;
-  // const { updateImageBrowserState } = useDispatch<Dispatch>().imageBrowser;
+  const { updateState } = useDispatch<Dispatch>().parameter;
+  const { GetUserState } = useDispatch<Dispatch>().mock;
   const [userId, setUserId] = useState<string>("");
   const [currentPrompt, setCurrentPrompt] = useState<string>("");
   const [currentNegativePrompt, setCurrentNegativePrompt] =
     useState<string>("");
   const [currentRandomSeed, setCurrentRandomSeed] = useState<number>(10);
 
+  // api
   const generateClick = () => {
-    // if (currentPrompt === "") {
-    //   error();
-    // } else {
-    // updateImageBrowserState({ isShowOverlay: true, selectedImageId: [] });
-    // updateParameterState({
-    //   promptData: currentPrompt,
-    //   negativePromptData: currentNegativePrompt,
-    //   guidanceScaleData: currentGuidanceScale,
-    //   randomSeedData: currentRandomSeed,
-    // });
-
-    updateState({
-      isShowOverlay: true,
-    });
-
     GetUserState({
       user_id: userId,
       promptData: currentPrompt,
       negativePromptData: currentNegativePrompt,
       numberOfGeneration: currentRandomSeed,
-    });
-  };
-  // };
-
-  const error = () => {
-    Modal.error({
-      title: "Prompt is empty!",
-      content: "Please input your prompt here.",
     });
   };
 

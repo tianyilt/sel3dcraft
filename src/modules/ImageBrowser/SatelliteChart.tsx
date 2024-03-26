@@ -30,8 +30,7 @@ interface SatelliteChartProps {
 const SatelliteChart = (props: SatelliteChartProps) => {
   const { node, x, y, transform, onMouseOver, onMouseOut, onClick } = props;
   // 根据 transform.k 和 node.ThreeD_suitable_score 计算卫星图的缩放比例
-  const scale = transform.k * (1+(node.ThreeD_suitable_score || 0.0)) * 0.25;
-  const $nodeWrapper = useRef<SVGSVGElement>(null);
+  const scale = transform.k * (1 + (node.ThreeD_suitable_score || 0.0)) * 0.25;
   const { hoverWord, selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
   });
@@ -40,14 +39,10 @@ const SatelliteChart = (props: SatelliteChartProps) => {
     () => dataUtil.getPerspectiveImages(node.id),
     [node, dataUtil]
   );
-  const isUnsuitable = useMemo(() => (node.ThreeD_suitable_score || 1.0)< 0.6, [node]);
-
-  const isDisplay = useMemo(() => {
-    // return transform.k < 0.9 ? "none" : "block";
-    // return "none";
-    return "block";
-  }, [transform]);
-  // console.log(node, x, y, transform);
+  const isUnsuitable = useMemo(
+    () => (node.ThreeD_suitable_score || 1.0) < 0.6,
+    [node]
+  );
 
   const angleScale = useMemo(
     () =>
@@ -65,20 +60,6 @@ const SatelliteChart = (props: SatelliteChartProps) => {
       .range([innerRadius, outerRadius]);
   }, []);
 
-  // const color = useMemo(
-  //   () => d3.scaleOrdinal(radiusScale.ticks(5), d3.schemePaired),
-  //   []
-  // );
-
-  //   useEffect(() => {
-  //     //@ts-ignore
-  //     let svg = d3.select($container.current);
-  //     //@ts-ignore
-  //     svg.call(zoom).transition().duration();
-  //   }, [zoom]);
-
-  // console.log(hoverWord && node.prompt.search(hoverWord) !== -1);
-
   return (
     <g
       style={{
@@ -87,19 +68,14 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         maxWidth: "100%",
         font: "10px sans-serif",
       }}
-      // transform={`translate(${x + width / 2}, ${y + height / 2}) scale(${
-      //   transform.k
-      // })`}
-
       transform={`translate(${x}, ${y}) scale(${
-        transform.k * 0.25*(1+(node.ThreeD_suitable_score || 0.0))
+        transform.k * 0.25 * (1 + (node.ThreeD_suitable_score || 0.0))
       })`}
     >
       {/* circular coordinate */}
-      <g className="circular-coor" textAnchor="middle" display={isDisplay}>
+      <g className="circular-coor" textAnchor="middle">
         {radiusScale
           .ticks(5)
-          // .slice(0, 5)
           .reverse()
           .map((r: any, index: number) => {
             return (
@@ -131,7 +107,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
           })}
       </g>
       {/* angular coordinate */}
-      <g className="angluar-coor" display={isDisplay}>
+      <g className="angluar-coor">
         {[0, 90, 180, 270].map((a: any, index: number) => {
           return (
             <React.Fragment key={index}>
@@ -155,14 +131,14 @@ const SatelliteChart = (props: SatelliteChartProps) => {
         })}
       </g>
       {/* perspective images */}
-      <g className="perspective" display={isDisplay}>
-        {perspectiveImages.map((item: any, index: number) => {
+      <g className="perspective">
+        {perspectiveImages?.map((item: any, index: number) => {
           return (
             <g
               key={index}
               transform={`translate(${d3.pointRadial(
-                angleScale(item.angle),
-                radiusScale(item.value)
+                angleScale(item.angle ?? 0),
+                radiusScale(item.value ?? 0)
               )})`}
             >
               <defs>
@@ -201,22 +177,6 @@ const SatelliteChart = (props: SatelliteChartProps) => {
             <circle r={imgWidth} fill="white" />
           </mask>
         </defs>
-        {/* <rect
-          width={imgWidth * 2}
-          height={imgWidth * 2}
-          transform={`translate(-${imgWidth},-${imgWidth})`}
-          style={{
-            display:
-              (hoverWord && node.prompt.search(hoverWord) !== -1) ||
-              (selectedImageId && selectedImageId === node.id)
-                ? "block"
-                : "none",
-            fill: "transparent",
-            strokeWidth: "3px",
-            stroke:
-              selectedImageId && selectedImageId === node.id ? "red" : "orange",
-          }}
-        ></rect> */}
         <image
           href={node.image}
           x={-imgWidth}
