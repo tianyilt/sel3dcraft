@@ -30,7 +30,7 @@ interface SatelliteChartProps {
 const SatelliteChart = (props: SatelliteChartProps) => {
   const { node, x, y, transform, onMouseOver, onMouseOut, onClick } = props;
   // 根据 transform.k 和 node.ThreeD_suitable_score 计算卫星图的缩放比例
-  const scale = transform.k * node.ThreeD_suitable_score * 0.5;
+  const scale = transform.k * (1+(node.ThreeD_suitable_score || 0.0)) * 0.25;
   const $nodeWrapper = useRef<SVGSVGElement>(null);
   const { hoverWord, selectedImageId } = useSelector((state: RootState) => {
     return state.parameter;
@@ -40,7 +40,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
     () => dataUtil.getPerspectiveImages(node.id),
     [node, dataUtil]
   );
-  const isUnsuitable = useMemo(() => node.ThreeD_suitable_score < 0.6, [node]);
+  const isUnsuitable = useMemo(() => (node.ThreeD_suitable_score || 1.0)< 0.6, [node]);
 
   const isDisplay = useMemo(() => {
     // return transform.k < 0.9 ? "none" : "block";
@@ -92,7 +92,7 @@ const SatelliteChart = (props: SatelliteChartProps) => {
       // })`}
 
       transform={`translate(${x}, ${y}) scale(${
-        transform.k * node.ThreeD_suitable_score
+        transform.k * 0.25*(1+(node.ThreeD_suitable_score || 0.0))
       })`}
     >
       {/* circular coordinate */}

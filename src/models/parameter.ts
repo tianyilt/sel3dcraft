@@ -83,6 +83,7 @@ const parameter = {
       });
 
       const res = await getUserState(payload, payload.promptData);
+      console.log("getUserState", res);
       // 更新 MOCK_DATA
       dispatch.parameter.updateState({
         mock_data: res,

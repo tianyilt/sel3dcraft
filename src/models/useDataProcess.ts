@@ -168,7 +168,7 @@ const useDataProcess = () => {
     const data =
       target3d?.image_id?.prompt_view_score?.map((item: any) => [
         item[0],
-        `${BASE_URL}${item[1]}`,
+        item[1].startsWith('/data/threestudio/pp_server') ? `${BASE_URL}${item[1].replace('/data/threestudio/pp_server', '')}` : `${BASE_URL}${item[1]}`,
         item[2],
       ]) ?? [];
 
