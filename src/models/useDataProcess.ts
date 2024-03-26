@@ -109,14 +109,14 @@ const useDataProcess = () => {
     );
     const res = target3d?.image_id.views.map((item: any) => {
       return [
-        Number(item.text_image_alignment.toPrecision(2)),
-        Number(item.threeD_plausibility.toPrecision(2)),
-        Number(item.texture_geometry_coherency.toPrecision(2)),
-        Number(item.low_level_texture.toPrecision(2)),
-        Number(item.clip_similarity.toPrecision(2)),
-        Number(item.clip_I.toPrecision(2)),
-        Number(item.color.toPrecision(2)),
-        Number(item.light.toPrecision(2)),
+        Number(item.text_image_alignment?.toPrecision(2)),
+        Number(item.threeD_plausibility?.toPrecision(2)),
+        Number(item.texture_geometry_coherency?.toPrecision(2)),
+        Number(item.low_level_texture?.toPrecision(2)),
+        Number(item.clip_similarity?.toPrecision(2)),
+        Number(item.clip_I?.toPrecision(2)),
+        Number(item.color?.toPrecision(2)),
+        Number(item.light?.toPrecision(2)),
       ];
     });
 

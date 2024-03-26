@@ -41,67 +41,70 @@ const TextExploration = () => {
 
   const scaleFactors = [1, 1, 1, 1, 1, 1, 1, 1];
 
-  const initWordCloud = useCallback((leaf: any) => {
-    let index = 0;
+  const initWordCloud = useCallback(
+    (leaf: any) => {
+      let index = 0;
 
-    for (let i of leaf.nodes()) {
-      // const leafi = d3.select(i);
-      const d = sizeArr[index];
+      for (let i of leaf.nodes()) {
+        // const leafi = d3.select(i);
+        const d = sizeArr[index];
 
-      //  嵌套子图
-      d3.select($container.current);
-      const g = d3
-        .select($container.current)
-        .append("svg")
-        .attr("viewBox", [0, 0, width, height])
-        .attr("x", d.x0)
-        .attr("y", d.y0)
-        .attr("font-family", "sans-serif")
-        .attr("text-anchor", "middle");
-      const scaleFactor = scaleFactors[index] || 1; // 如果 index 超出了 scaleFactors 的范围,默认为 1
-      const cloud = d3Cloud()
-        // .size([d.x1 - d.x0, d.y1 - d.y0])
-        .size([(d.x1 - d.x0) * scaleFactor, (d.y1 - d.y0) * scaleFactor])
-        .words(wordCloudData[index])
-        .fontSize((d, i) => 8 + i) // todo fontScale
-        .padding(1)
-        .rotate(0)
-        .font("sans-serif")
-        .on("word", ({ size, x, y, rotate, text }: any) => {
-          g.append("text")
-            .attr("font-size", size)
-            .attr("fill", colorArr[index])
-            .attr("transform", `translate(${x},${y}) rotate(${rotate})`)
-            .text(text)
-            .on("mouseover", function handleMouseOver(d, i) {
-              onWordMouseOver(text);
-              d3.select(this)
-                .transition(`mouseover-${text}`)
-                .duration(200)
-                .ease(d3.easeLinear)
-                .attr("font-size", size + 2)
-                .attr("font-weight", "bold");
-            })
-            .on("mouseout", function handleMouseOut(d, i) {
-              onWordMouseOut();
-              d3.select(this)
-                .interrupt(`mouseover-${text}`)
-                .attr("font-size", size)
-                .attr("font-weight", "regular");
-            })
-            .on("click", function handleClick(d, i) {
-              var e = d3.select(this);
-              //displaySelection.text(`selection="${e.text()}"`);
-              e.classed("word-selected", !e.classed("word-selected"));
-            });
-        });
+        //  嵌套子图
+        d3.select($container.current);
+        const g = d3
+          .select($container.current)
+          .append("svg")
+          .attr("viewBox", [0, 0, width, height])
+          .attr("x", d.x0)
+          .attr("y", d.y0)
+          .attr("font-family", "sans-serif")
+          .attr("text-anchor", "middle");
+        const scaleFactor = scaleFactors[index] || 1; // 如果 index 超出了 scaleFactors 的范围,默认为 1
+        const cloud = d3Cloud()
+          // .size([d.x1 - d.x0, d.y1 - d.y0])
+          .size([(d.x1 - d.x0) * scaleFactor, (d.y1 - d.y0) * scaleFactor])
+          .words(wordCloudData[index])
+          .fontSize((d, i) => 8 + i) // todo fontScale
+          .padding(1)
+          .rotate(0)
+          .font("sans-serif")
+          .on("word", ({ size, x, y, rotate, text }: any) => {
+            g.append("text")
+              .attr("font-size", size)
+              .attr("fill", colorArr[index])
+              .attr("transform", `translate(${x},${y}) rotate(${rotate})`)
+              .text(text)
+              .on("mouseover", function handleMouseOver(d, i) {
+                onWordMouseOver(text);
+                d3.select(this)
+                  .transition(`mouseover-${text}`)
+                  .duration(200)
+                  .ease(d3.easeLinear)
+                  .attr("font-size", size + 2)
+                  .attr("font-weight", "bold");
+              })
+              .on("mouseout", function handleMouseOut(d, i) {
+                onWordMouseOut();
+                d3.select(this)
+                  .interrupt(`mouseover-${text}`)
+                  .attr("font-size", size)
+                  .attr("font-weight", "regular");
+              })
+              .on("click", function handleClick(d, i) {
+                var e = d3.select(this);
+                //displaySelection.text(`selection="${e.text()}"`);
+                e.classed("word-selected", !e.classed("word-selected"));
+              });
+          });
 
-      cloud.start();
-      // invalidation.then(() => cloud.stop());
+        cloud.start();
+        // invalidation.then(() => cloud.stop());
 
-      index++;
-    }
-  }, []);
+        index++;
+      }
+    },
+    [wordCloudData]
+  );
 
   useEffect(() => {
     // Compute the layout.
@@ -153,7 +156,7 @@ const TextExploration = () => {
       .attr("height", (d) => d.y1 - d.y0);
 
     initWordCloud(leaf);
-  }, []);
+  }, [wordCloudData]);
 
   return (
     <div className={styles["image-selection-panel"]}>
