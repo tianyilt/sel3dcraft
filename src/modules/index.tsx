@@ -22,7 +22,7 @@ const MainInterface = () => {
 
       <div className={styles["center"]}>
         <div className={styles["header"]}>
-          <h2>Single Image Browser</h2>
+          <h2>Image Browser</h2>
         </div>
 
         <div className={styles["wrapper"]}>

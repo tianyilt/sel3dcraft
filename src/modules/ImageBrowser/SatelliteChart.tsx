@@ -7,7 +7,7 @@ import { Spin, message } from "antd";
 import React from "react";
 import useDataProcess from "../../models/useDataProcess";
 
-const radiusFactor = 0.8;
+const radiusFactor = 1;
 const width = 200;
 const height = width;
 const innerRadius = 30 * radiusFactor;
