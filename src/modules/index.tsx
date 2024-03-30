@@ -38,10 +38,10 @@ const MainInterface = () => {
           <LocalExploration />
         </section>
         <section className={styles["local-exp"]}>
-          <Reasons />
+          <AttentionView />
         </section>
         <section className={styles["local-exp"]}>
-          <AttentionView />
+          <Reasons />
         </section>
       </div>
     </div>
