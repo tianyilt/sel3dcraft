@@ -42,6 +42,8 @@ function Model({ url = "./2.glb" }) {
     perspectiveCamera.far = distance * 100;
     perspectiveCamera.updateProjectionMatrix();
 
+    model.rotation.x = -Math.PI / 2; // 绕 x 轴旋转 90 度
+
     return <primitive object={model} />;
 
 

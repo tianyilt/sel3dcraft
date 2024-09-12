@@ -1,8 +1,8 @@
 import axios from "axios";
 import { parameterData } from "../models/parameter";
 
-// export const BASE_URL = "http://8.210.55.185:49267";
-export const BASE_URL = "http://192.168.1.124:49267"; //906极速版后端, 需要在ecnuvis906校园网内 用于生产环境
+export const BASE_URL = "http://8.210.55.185:49267";
+// export const BASE_URL = "http://192.168.1.124:49267"; //906极速版后端, 需要在ecnuvis906校园网内 用于生产环境
 // export const MOCK_URL = "http://127.0.0.1:4523/m1/4019107-0-default/"; //本地mock数据测试版
 // export const MOCK_URL = "http://192.168.1.124:49267"; //906极速版后端, 需要在ecnuvis906校园网内 用于生产环境
 export const MOCK_URL = "http://8.210.55.185:49267";
