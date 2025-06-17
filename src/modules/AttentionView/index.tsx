@@ -22,6 +22,14 @@ const AttentionView = () => {
   const dataUtil = useDataProcess();
   const { texts, imgs, ranges = [], data } = dataUtil.getAttentionData(selectedImageId);
 
+  useEffect(() => {
+    if (ranges && ranges.length > 0) {
+      const min = Math.min(...ranges);
+      const max = Math.max(...ranges);
+      setThreshold((min + max) / 1.6);
+    }
+  }, [selectedImageId]);
+
   // Filter data based on threshold
   const filteredData = useMemo(() => 
     data ? data.filter((item: any) => item[2] >= threshold) : [],
@@ -57,7 +65,7 @@ const AttentionView = () => {
     const maxImgTotal = Math.max(...Object.values(imgTotals), 0.001);
     
     // Calculate proportional heights but ensure minimum size
-    const minNodeHeight = 25;
+    const minNodeHeight = 200;
     const textHeights: { [key: string]: number } = {};
     const imgHeights: { [key: string]: number } = {};
     
@@ -211,12 +219,12 @@ const AttentionView = () => {
         <div
           className={styles["legend"]}
           style={{
-            background: `linear-gradient(to right, 
-              ${d3.interpolateViridis(0)}, 
-              ${d3.interpolateViridis(0.25)}, 
-              ${d3.interpolateViridis(0.5)}, 
-              ${d3.interpolateViridis(0.75)}, 
-              ${d3.interpolateViridis(1)})`,
+            // background: `linear-gradient(to right, 
+            //   ${d3.interpolateViridis(0)}, 
+            //   ${d3.interpolateViridis(0.25)}, 
+            //   ${d3.interpolateViridis(0.5)}, 
+            //   ${d3.interpolateViridis(0.75)}, 
+            //   ${d3.interpolateViridis(1)})`,
             height: "20px",
             borderRadius: "10px",
             boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
@@ -260,7 +268,7 @@ const AttentionView = () => {
               maxWidth: "100%",
               height: "auto",
               overflow: "hidden",
-              background: "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)"
+              // background: "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)"
             }}
             ref={$container}
           >
