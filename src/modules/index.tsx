@@ -7,6 +7,7 @@ import ImageBrowser from "./ImageBrowser";
 import ParallelPanel from "./ParallelPanel";
 import Reasons from "./Reasons";
 import AttentionView from "./AttentionView";
+import logoSvg from "../assets/imgs/sel3DCraftLogo.svg";
 
 const MainInterface = () => {
   return (
@@ -42,6 +43,11 @@ const MainInterface = () => {
         </section>
         <section className={styles["local-exp"]}>
           <Reasons />
+        </section>
+        <section className={styles["logo-section"]}>
+          <div className={styles["logo-container"]}>
+            <img src={logoSvg} alt="sel3DCraft Logo" className={styles["logo"]} />
+          </div>
         </section>
       </div>
     </div>

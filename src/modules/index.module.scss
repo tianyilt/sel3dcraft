@@ -68,5 +68,49 @@
     align-items: flex-start;
     gap: 1.5rem;
     border-left: 1px solid #b3aeae;
+    
+    .local-exp {
+      // 让前三个section有固定的内容高度
+      flex-shrink: 0;
+    }
+  }
+}
+
+// Logo section - 占据剩余空间
+.logo-section {
+  flex: 1; // 占据剩余的所有空间
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px; // 确保有最小高度
+  width: 100%;
+  background: #ffffff; // 白色背景
+  border-radius: 8px; // 圆角
+  margin-top: 0.5rem; // 与上面的section保持间距
+}
+
+// Logo container - 在section内居中
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 90%;
+  padding: 5rem;
+  box-sizing: border-box;
+}
+
+// Logo - 覆盖容器的三分之二
+.logo {
+  width: 40.67%; // 三分之二
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  
+  &:hover {
+    opacity: 1;
+    transform: scale(1.05);
   }
 }
