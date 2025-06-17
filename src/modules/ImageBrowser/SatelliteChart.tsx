@@ -14,9 +14,10 @@ const innerRadius = 30 * radiusFactor;
 const margin = 15;
 const outerRadius = (width / 2 - margin) * radiusFactor;
 const imgWidth = innerRadius * 0.8;
-const pImgWidth = imgWidth * 0.5;
-const color = d3.schemePaired;
-
+const pImgWidth = imgWidth * 0.6;
+const color = d3.scaleSequential()
+  .domain([0, 4]) // index: 0~4 共5个圈
+  .interpolator(t => d3.interpolateBlues(t * 0.8));
 interface SatelliteChartProps {
   node: any;
   x: number;
@@ -81,22 +82,24 @@ const SatelliteChart = (props: SatelliteChartProps) => {
             return (
               <React.Fragment key={index}>
                 <circle
-                  stroke={color[index]}
+                  stroke={color(index)}
+                  //strokeOpacity={0.8} // 降低不透明度（0.6 = 60%）
                   strokeWidth={1}
                   r={radiusScale(r)}
                   fill={isUnsuitable && index == 0 ? "grey" : "none"}
                   opacity={isUnsuitable && index == 0 ? 0.2 : 1}
                 ></circle>
                 <text
-                  dy="0.2em"
-                  fill={color[index]}
+                  dy="0.3em"
+                  fill="#555"
                   opacity={isUnsuitable ? 0.5 : 1}
-                  stroke="white"
-                  strokeWidth={1}
-                  fontSize={4}
+                  stroke="#FFF"
+                  strokeWidth={1.5}
+                  fontSize={6}
+                  fontWeight="bold"
                   paintOrder="stroke"
                   transform={`translate(${d3.pointRadial(
-                    angleScale(135),
+                    angleScale(150),
                     -radiusScale(r)
                   )})`}
                 >
@@ -120,46 +123,19 @@ const SatelliteChart = (props: SatelliteChartProps) => {
               ></path>
               <text
                 fontSize={8}
-                fill="#D8D8D8"
+                fill="#555"
                 transform={`translate(${d3.pointRadial(
                   angleScale(a),
-                  outerRadius + 5
+                  outerRadius + (
+                    a === 270 ? 25 :  // 270度外扩25
+                    a === 180 ? 12 :  // 180度外扩15
+                    8                // 其他角度外扩8
+                  )
                 )})`}
               >{`${a}°`}</text>
             </React.Fragment>
           );
         })}
-      </g>
-      {/* perspective images */}
-      <g className="perspective">
-        {perspectiveImages?.map((item: any, index: number) => {
-          return (
-            <g
-              key={index}
-              transform={`translate(${d3.pointRadial(
-                angleScale(item.angle ?? 0),
-                radiusScale(item.value ?? 0)
-              )})`}
-            >
-              <defs>
-                <mask id="circle-mask2">
-                  <circle r={pImgWidth * 0.8} fill="white" />
-                </mask>
-              </defs>
-
-              <image
-                opacity={isUnsuitable ? 0.5 : 1}
-                href={item.image}
-                x={-pImgWidth}
-                y={-pImgWidth}
-                width={pImgWidth * 2}
-                height={pImgWidth * 2}
-                mask="url(#circle-mask2)"
-              ></image>
-            </g>
-          );
-        })}
-      </g>
       {/* center image */}
       <g
         className="center-image"
@@ -205,6 +181,38 @@ const SatelliteChart = (props: SatelliteChartProps) => {
           }}
         />
       </g>
+      </g>
+      {/* perspective images */}
+      <g className="perspective">
+        {perspectiveImages?.map((item: any, index: number) => {
+          return (
+            <g
+              key={index}
+              transform={`translate(${d3.pointRadial(
+                angleScale(item.angle ?? 0),
+                radiusScale(item.value ?? 0)
+              )})`}
+            >
+              <defs>
+                <mask id="circle-mask2">
+                  <circle r={pImgWidth * 0.8} fill="white" />
+                </mask>
+              </defs>
+
+              <image
+                opacity={isUnsuitable ? 0.5 : 1}
+                href={item.image}
+                x={-pImgWidth}
+                y={-pImgWidth}
+                width={pImgWidth * 2}
+                height={pImgWidth * 2}
+                mask="url(#circle-mask2)"
+              ></image>
+            </g>
+          );
+        })}
+      </g>
+      
     </g>
   );
 };
