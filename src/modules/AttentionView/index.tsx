@@ -210,6 +210,15 @@ const AttentionView = () => {
     setThreshold(Number(event.target.value));
   };
 
+  // 专业响应式布局 - 使用百分比而不是硬编码像素
+  const legendWidth = width * 0.10; // 15%的宽度作为图例区
+  const contentWidth = width * 0.90; // 85%的内容区
+  
+  // 图例内部布局比例
+  const legendPadding = legendWidth * 0.05;
+  const gradientWidth = legendWidth * 0.25;
+  const legendCenterX = contentWidth + legendWidth * 0.5;
+
   return (
     <div className={styles["attention-panel"]}>
       <h2>Keyword Contribution</h2>
@@ -340,7 +349,7 @@ const AttentionView = () => {
                   <g key={img}>
                     {/* Node rectangle */}
                     <rect
-                      x={width - imgWidth - nodeWidth - 15}
+                      x={contentWidth - imgWidth - nodeWidth - 15}
                       y={nodeInfo.y}
                       width={nodeWidth}
                       height={nodeInfo.height}
@@ -358,7 +367,7 @@ const AttentionView = () => {
                     {/* Image */}
                     <image
                       href={img}
-                      x={width - imgWidth}
+                      x={contentWidth - imgWidth}
                       y={nodeInfo.y + nodeInfo.height / 2 - imgWidth / 2}
                       width={imgWidth}
                       height={imgWidth}
@@ -393,7 +402,7 @@ const AttentionView = () => {
                   const y1 = textNode.y + segment.y;
                   const height1 = segment.height;
                   
-                  const x2 = width - imgWidth - nodeWidth - 15;
+                  const x2 = contentWidth - imgWidth - nodeWidth - 15;
                   const y2 = imgNode.y + targetSegment.y;
                   const height2 = targetSegment.height;
 
@@ -426,6 +435,112 @@ const AttentionView = () => {
                 });
               })}
             </g>
+
+            {/* Professional Responsive Color Legend */}
+            {ranges.length > 0 && (
+              <g>
+                {/* Legend container - responsive positioning */}
+                <rect
+                  x={contentWidth + legendPadding}
+                  y={height * 0.1}
+                  width={legendWidth - 2 * legendPadding}
+                  height={height * 0.8}
+                  fill="rgba(248, 249, 250, 0.95)"
+                  rx={legendWidth * 0.05}
+                  stroke="rgba(0, 0, 0, 0.08)"
+                  strokeWidth={1}
+                />
+                
+                {/* Legend title - auto-centered */}
+                <text
+                  x={legendCenterX}
+                  y={height * 0.15}
+                  fontSize={Math.max(8, legendWidth * 0.12)}
+                  fontWeight="600"
+                  fill="#2c3e50"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  Weight
+                </text>
+                
+                {/* Vertical gradient bar - centered */}
+                <defs>
+                  <linearGradient id="vertical-legend-gradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor={d3.interpolateViridis(0)} />
+                    <stop offset="25%" stopColor={d3.interpolateViridis(0.25)} />
+                    <stop offset="50%" stopColor={d3.interpolateViridis(0.5)} />
+                    <stop offset="75%" stopColor={d3.interpolateViridis(0.75)} />
+                    <stop offset="100%" stopColor={d3.interpolateViridis(1)} />
+                  </linearGradient>
+                </defs>
+                
+                <rect
+                  x={legendCenterX - gradientWidth * 0.5}
+                  y={height * 0.2}
+                  width={gradientWidth}
+                  height={height * 0.6}
+                  fill="url(#vertical-legend-gradient)"
+                  rx={gradientWidth * 0.2}
+                  stroke="rgba(0, 0, 0, 0.1)"
+                  strokeWidth={0.5}
+                />
+                
+                {/* High value label - above gradient bar */}
+                <text
+                  x={legendCenterX}
+                  y={height * 0.18}
+                  fontSize={Math.max(9, legendWidth * 0.12)}
+                  fill="#2c3e50"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fontWeight="500"
+                >
+                  {Math.max(...ranges).toFixed(2)}
+                </text>
+                
+                {/* Low value label - below gradient bar */}
+                <text
+                  x={legendCenterX}
+                  y={height * 0.82}
+                  fontSize={Math.max(9, legendWidth * 0.12)}
+                  fill="#2c3e50"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fontWeight="500"
+                >
+                  {Math.min(...ranges).toFixed(2)}
+                </text>
+                
+                {/* Connection strength label */}
+                <text
+                  x={legendCenterX}
+                  y={height * 0.87}
+                  fontSize={Math.max(8, legendWidth * 0.12)}
+                  fill="#666"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  Connection
+                </text>
+                <text
+                  x={legendCenterX}
+                  y={height * 0.89}
+                  fontSize={Math.max(8, legendWidth * 0.12)}
+                  fill="#666"
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                >
+                  Strength
+                </text>
+                
+                {/* Arrow pointing to connections - responsive */}
+                <path
+                  d={`M ${contentWidth + legendPadding} ${height * 0.5} L ${contentWidth} ${height * 0.5 - legendWidth * 0.05} L ${contentWidth} ${height * 0.5 + legendWidth * 0.05} Z`}
+                  fill="rgba(52, 73, 94, 0.6)"
+                />
+              </g>
+            )}
           </svg>
         )}
       </div>
