@@ -7,7 +7,7 @@ import ImageBrowser from "./ImageBrowser";
 import ParallelPanel from "./ParallelPanel";
 import Reasons from "./Reasons";
 import AttentionView from "./AttentionView";
-import logoSvg from "../assets/imgs/sel3DCraftLogo.svg";
+import logoSvg from "../assets/imgs/sel3DCraftLogo.png";
 
 const MainInterface = () => {
   return (
