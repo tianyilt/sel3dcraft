@@ -30,8 +30,8 @@ Text-to-3D (T23D) generation has transformed digital content creation, yet remai
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd t23d-font
+git clone https://github.com/tianyilt/sel3dcraft.git
+cd sel3dcraft
 ```
 
 2. Install dependencies:
