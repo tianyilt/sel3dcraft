@@ -169,13 +169,19 @@ const AttentionView = () => {
   }, [filteredData, texts, imgs]);
 
   // Enhanced color schemes
-  const keywordColorScale = d3.scaleOrdinal()
-    .domain(texts || [])
-    .range(['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F']);
-
   const connectionColorScale = d3.scaleSequential()
     .domain(ranges.length > 0 ? [Math.min(...ranges), Math.max(...ranges)] : [0, 1])
     .interpolator(d3.interpolateViridis);
+
+  const keywordColorScale = useMemo(() => {
+    const keywordMaxWeights: { [key: string]: number } = {};
+    filteredData.forEach((item: any) => {
+      const [text, , weight] = item;
+      keywordMaxWeights[text] = Math.max(keywordMaxWeights[text] || 0, weight);
+    });
+    
+    return (text: string) => connectionColorScale(keywordMaxWeights[text] || 0);
+  }, [filteredData, connectionColorScale]);
 
   // Create sankey path between segments
   const createSankeyPath = useCallback((x1: number, y1: number, height1: number, x2: number, y2: number, height2: number) => {
@@ -285,7 +291,7 @@ const AttentionView = () => {
             <defs>
               {filteredData.map((item: any, index: number) => (
                 <linearGradient key={index} id={`gradient-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor={keywordColorScale(item[0]) as string} stopOpacity="0.8" />
+                  <stop offset="0%" stopColor={connectionColorScale(item[2]) as string} stopOpacity="0.8" />
                   <stop offset="100%" stopColor={connectionColorScale(item[2]) as string} stopOpacity="0.8" />
                 </linearGradient>
               ))}

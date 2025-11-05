@@ -26,16 +26,6 @@
     ],
     "image_candidates": [
         {
-            "id": "19b87b1a22214072a7d7dc6007b89c3d",
-            "source": "retrieve",
-            "prompt": "tiger howl v04, this free model I retatch texture feel free to used as you like",
-            "image": "https://media.sketchfab.com/models/ca123df978a04daa860c0d8e9d3511d1/thumbnails/5f1f37c7252c4617a22f943459986c99/ddb4523f3f0f4796ac96b5a50fb69d51.jpeg",
-            "x": 397.3224792480469,
-            "y": 383.67364501953125,
-            "ThreeD_suitable_score": 0.7786836290306888,
-            "external_link": "https://objaverse.allenai.org/explore/?query=ca123df978a04daa860c0d8e9d3511d1"
-        },
-        {
             "id": "5e653bc022334fc998e8ee2ab975dd53",
             "source": "retrieve",
             "prompt": "tiger_howl4-1, ",
@@ -94,26 +84,6 @@
             "y": 282.5939025878906,
             "ThreeD_suitable_score": 0.0,
             "external_link": "https://objaverse.allenai.org/explore/?query=51ed5186afb04487ae6adb51f8ffd09b"
-        },
-        {
-            "id": "baa8a2e746db49378ca8f031ade4c01f",
-            "source": "retrieve",
-            "prompt": "tiger walk v02, this free model I retatch texture feel free to used as unity asset",
-            "image": "https://media.sketchfab.com/models/733afd855f5d4c378f041cc89e231770/thumbnails/742bff914a4340178a0bb98a607b680b/177ef98ab62142dcb45853b7f808793c.jpeg",
-            "x": 462.7432556152344,
-            "y": 429.71844482421875,
-            "ThreeD_suitable_score": 0.7503143502347177,
-            "external_link": "https://objaverse.allenai.org/explore/?query=733afd855f5d4c378f041cc89e231770"
-        },
-        {
-            "id": "527db0eaa79e4090aa0952e9acc97554",
-            "source": "retrieve",
-            "prompt": "Porcelain Tiger, PhotoCatch model",
-            "image": "https://media.sketchfab.com/models/492068de3bb340d289265f400ea55942/thumbnails/1bfd846ff70145a28b4af0cad240e259/28a7a8d83bb34ea5a1aa628025674d20.jpeg",
-            "x": 603.0557861328125,
-            "y": 598.520263671875,
-            "ThreeD_suitable_score": 0.8674767185964356,
-            "external_link": "https://objaverse.allenai.org/explore/?query=492068de3bb340d289265f400ea55942"
         },
         {
             "id": "58e52a2ba2ec4a28a86a7bbff4e9a25b",
@@ -429,7 +399,7 @@
                         "light": 0.8578572682153813
                     },
                     {
-                        "view_id": 9,
+                        "view_id": 3,
                         "view_degree": 45,
                         "clip_similarity": 0.2952829897403717,
                         "clip_I": 0.9381294250488281,
@@ -448,7 +418,7 @@
                         "light": 0.8737659893865293
                     },
                     {
-                        "view_id": 18,
+                        "view_id": 6,
                         "view_degree": 90,
                         "clip_similarity": 0.29895666241645813,
                         "clip_I": 0.9434983134269714,
@@ -655,7 +625,7 @@
                         "light": 0.8579563568568478
                     },
                     {
-                        "view_id": 9,
+                        "view_id": 3,
                         "view_degree": 45,
                         "clip_similarity": 0.3616448938846588,
                         "clip_I": 0.8032275438308716,
@@ -674,7 +644,7 @@
                         "light": 0.8629002385126194
                     },
                     {
-                        "view_id": 18,
+                        "view_id": 6,
                         "view_degree": 90,
                         "clip_similarity": 0.320734441280365,
                         "clip_I": 0.9546456336975098,
@@ -1155,7 +1125,7 @@
                         "light": 0.9323729863100796
                     },
                     {
-                        "view_id": 9,
+                        "view_id": 3,
                         "view_degree": 45,
                         "clip_similarity": 0.3658040165901184,
                         "clip_I": 0.763489305973053,
@@ -1174,7 +1144,7 @@
                         "light": 0.9578311634040064
                     },
                     {
-                        "view_id": 18,
+                        "view_id": 6,
                         "view_degree": 90,
                         "clip_similarity": 0.3906715214252472,
                         "clip_I": 0.9246045351028442,
@@ -1416,7 +1386,7 @@
                         "light": 0.9639475752334384
                     },
                     {
-                        "view_id": 9,
+                        "view_id": 3,
                         "view_degree": 45,
                         "clip_similarity": 0.35450464487075806,
                         "clip_I": 0.8153930902481079,
@@ -1435,7 +1405,7 @@
                         "light": 0.9613208909215197
                     },
                     {
-                        "view_id": 18,
+                        "view_id": 6,
                         "view_degree": 90,
                         "clip_similarity": 0.3150912821292877,
                         "clip_I": 0.7719326019287109,
@@ -1716,7 +1686,7 @@
                         "light": 0.9643298475304495
                     },
                     {
-                        "view_id": 9,
+                        "view_id": 3,
                         "view_degree": 45,
                         "clip_similarity": 0.3480246961116791,
                         "clip_I": 0.8260933756828308,
@@ -1735,7 +1705,7 @@
                         "light": 0.9515882861616228
                     },
                     {
-                        "view_id": 18,
+                        "view_id": 6,
                         "view_degree": 90,
                         "clip_similarity": 0.29627755284309387,
                         "clip_I": 0.7395153641700745,
@@ -1975,7 +1945,7 @@
                         "light": 0.8733438475525086
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3169828951358795,
                         "clip_I": 0.948652982711792,
@@ -2201,7 +2171,7 @@
                         "light": 0.8399870681160808
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.32913142442703247,
                         "clip_I": 0.9728460907936096,
@@ -2707,7 +2677,7 @@
                         "light": 0.8183017291042071
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.34876444935798645,
                         "clip_I": 0.9826697111129761,
@@ -3213,7 +3183,7 @@
                         "light": 0.8460231070010208
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.36201590299606323,
                         "clip_I": 0.977226972579956,
@@ -3719,7 +3689,7 @@
                         "light": 0.8105751851091914
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3747440278530121,
                         "clip_I": 0.96263587474823,
@@ -4225,7 +4195,7 @@
                         "light": 0.8958835867527822
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3606165647506714,
                         "clip_I": 0.9613518118858337,
@@ -4731,7 +4701,7 @@
                         "light": 0.8421253071333505
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3121468424797058,
                         "clip_I": 0.9459335803985596,
@@ -5237,7 +5207,7 @@
                         "light": 0.8528860237465755
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3492865264415741,
                         "clip_I": 0.968393862247467,
@@ -5743,7 +5713,7 @@
                         "light": 0.8603830113542896
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3302217125892639,
                         "clip_I": 0.9839462637901306,
@@ -6242,7 +6212,7 @@
                         "light": 0.8253778303337262
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3270072340965271,
                         "clip_I": 0.9776041507720947,
@@ -6468,7 +6438,7 @@
                         "light": 0.869750553937815
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.35846513509750366,
                         "clip_I": 0.9757510423660278,
@@ -6974,7 +6944,7 @@
                         "light": 0.8871990556766854
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.34625738859176636,
                         "clip_I": 0.9711918830871582,
@@ -7480,7 +7450,7 @@
                         "light": 0.8311099102215298
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3263615071773529,
                         "clip_I": 0.9602934122085571,
@@ -7986,7 +7956,7 @@
                         "light": 0.7937405995983997
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3463331162929535,
                         "clip_I": 0.9720240235328674,
@@ -8492,7 +8462,7 @@
                         "light": 0.8507185238937334
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.37800514698028564,
                         "clip_I": 0.9746713638305664,
@@ -8998,7 +8968,7 @@
                         "light": 0.8592559556396392
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3605598211288452,
                         "clip_I": 0.9713068008422852,
@@ -9504,7 +9474,7 @@
                         "light": 0.8247612838644656
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3401910960674286,
                         "clip_I": 0.9806302189826965,
@@ -10010,7 +9980,7 @@
                         "light": 0.8621741466360711
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.34409263730049133,
                         "clip_I": 0.9743631482124329,
@@ -10516,7 +10486,7 @@
                         "light": 0.8958919642860133
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.33669567108154297,
                         "clip_I": 0.9666488766670227,
@@ -11022,7 +10992,7 @@
                         "light": 0.8288459095017615
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3833787441253662,
                         "clip_I": 0.9718670845031738,
@@ -11528,7 +11498,7 @@
                         "light": 0.8294911952127965
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.36628276109695435,
                         "clip_I": 0.9731337428092957,
@@ -12034,7 +12004,7 @@
                         "light": 0.8329822822054418
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.35714906454086304,
                         "clip_I": 0.9618732929229736,
@@ -12540,7 +12510,7 @@
                         "light": 0.8303555521789165
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3377982974052429,
                         "clip_I": 0.9786711931228638,
@@ -13046,7 +13016,7 @@
                         "light": 0.8826281927952668
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.37061095237731934,
                         "clip_I": 0.9760469794273376,
@@ -13552,7 +13522,7 @@
                         "light": 0.844091877488771
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3393391966819763,
                         "clip_I": 0.9638957381248474,
@@ -14058,7 +14028,7 @@
                         "light": 0.8096955509735773
                     },
                     {
-                        "view_id": 1,
+                        "view_id": 3,
                         "view_degree": 15,
                         "clip_similarity": 0.3353744149208069,
                         "clip_I": 0.9853511452674866,
